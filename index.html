@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
-  <title>الألفي | ELA — القوانين والباقات والتقديم</title>
-  <meta name="description" content="البوابة الرسمية لسيرفر الألفي (ELA RP) — القوانين، الباقات، ونموذج التقديم." />
+  <title>الألفي | ELA RP — البوابة الرسمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -30,56 +29,69 @@
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1152px; margin: 0 auto; padding: 0 18px; }
+    .hidden-view { display: none !important; }
 
+    /* Floating Header (First Design) */
     header {
-      position: sticky; top: 0; z-index: 50;
-      padding: 14px 0;
-      background: rgba(4, 4, 6, 0.82);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 50;
+      padding: 14px 20px; pointer-events: none;
     }
     .header-inner {
-      max-width: 1280px; margin: 0 auto; padding: 0 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      pointer-events: auto;
     }
     .nav-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 4px;
-      border-radius: 999px; background: rgba(0, 0, 0, 0.72); border: 1px solid var(--border);
-      flex-wrap: wrap;
+      border-radius: 999px; background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(20px); border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     }
-    .nav-pill a {
-      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #d4d4d8;
-      transition: 0.2s ease;
+    .nav-btn {
+      border: 0; background: transparent; color: #d4d4d8;
+      padding: 7px 16px; border-radius: 999px; font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
-    .nav-pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.18); color: #fff; font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
     .btn-discord {
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-      background: rgba(255, 187, 88, 0.14); border: 1px solid rgba(255, 187, 88, 0.45);
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 187, 88, 0.45);
       color: var(--accent); font-size: 13px; font-weight: 800; cursor: pointer;
+      backdrop-filter: blur(12px);
     }
 
+    /* Hero */
     .hero {
-      min-height: 260px; display: flex; align-items: flex-end; padding: 34px 0 28px;
+      position: relative; height: 340px; overflow: hidden; margin-bottom: 28px;
       background:
-        radial-gradient(circle at 20% 25%, rgba(255, 187, 88, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(88, 101, 242, 0.16), transparent 45%),
-        linear-gradient(180deg, #0c1018 0%, #040406 100%);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+        radial-gradient(circle at 25% 30%, rgba(255, 187, 88, 0.22), transparent 48%),
+        linear-gradient(180deg, #0d111a 0%, #040406 100%);
+      display: flex; align-items: flex-end;
     }
-    .hero-content { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
-    .hero h1 { margin: 6px 0; font-size: clamp(1.6rem, 3.6vw, 2.45rem); font-weight: 900; }
-    .hero p { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 640px; }
+    .hero::after {
+      content: ""; position: absolute; inset: auto 0 0 0; height: 120px;
+      background: linear-gradient(to top, var(--bg), transparent); pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2; width: 100%; padding-bottom: 34px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px;
+    }
     .tag { font-size: 11px; font-family: monospace; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+    .hero h1 { margin: 6px 0; font-size: clamp(1.65rem, 3.6vw, 2.5rem); font-weight: 900; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 620px; }
     .countdown { display: flex; gap: 8px; }
     .cd-box {
-      background: var(--card); border: 1px solid rgba(255, 187, 88, 0.35);
+      background: rgba(10, 12, 18, 0.9); border: 1px solid rgba(255, 187, 88, 0.35);
       border-radius: 12px; padding: 10px 12px; min-width: 68px; text-align: center;
     }
-    .cd-box strong { display: block; color: var(--accent); font-size: 1.15rem; font-family: monospace; }
+    .cd-box strong { display: block; color: var(--accent); font-size: 1.2rem; font-family: monospace; }
     .cd-box span { font-size: 11px; color: var(--muted); }
 
-    .tabs-wrap { display: flex; justify-content: center; overflow-x: auto; padding: 6px 0 14px; }
+    /* Sub-tabs for Rules */
+    .tabs-wrap { display: flex; justify-content: center; overflow-x: auto; padding: 4px 0 14px; }
     .tabs {
       display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px;
       background: rgba(0, 0, 0, 0.72); border: 1px solid var(--border);
@@ -105,7 +117,7 @@
     }
     .action-btn {
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e5e5e5;
-      border-radius: 12px; padding: 9px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 12px; padding: 9px 16px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .action-btn:hover { background: rgba(255,255,255,0.12); }
 
@@ -129,22 +141,21 @@
     .acc.open .acc-body { display: block; padding-top: 14px; }
     .clause { font-size: 13.5px; color: #d4d4d8; line-height: 1.8; margin: 0; }
 
-    /* قسم الباقات المستقل */
-    .section-box {
-      margin-top: 42px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 26px;
-    }
-    .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    /* Packages View */
+    .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .package-card {
-      background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
     }
-    .package-card.featured { border-color: rgba(255, 187, 88, 0.5); }
-    .package-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
-    .package-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .package-tier { color: var(--accent); font-weight: 900; font-size: 14px; margin-bottom: 10px; }
+    .package-card.featured { border-color: rgba(255, 187, 88, 0.45); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); }
+    .package-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 900; }
+    .package-card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+    .package-tier { color: var(--accent); font-weight: 900; font-size: 14px; margin-bottom: 12px; }
 
-    /* قسم التقديم المستقل */
+    /* Apply View */
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+    }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 12.5px; font-weight: 700; color: #d4d4d8; margin-bottom: 6px; }
@@ -152,47 +163,42 @@
       width: 100%; background: #05060a; border: 1px solid rgba(255,255,255,0.12);
       color: #fff; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px;
     }
-    textarea { min-height: 96px; resize: vertical; }
+    textarea { min-height: 100px; resize: vertical; }
     .summary {
-      margin-top: 12px; background: #05060a; border: 1px solid rgba(255, 187, 88, 0.3);
+      margin-top: 14px; background: #05060a; border: 1px solid rgba(255, 187, 88, 0.3);
       border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 13px; color: #e5e7eb;
     }
-    .toast { color: #4ade80; font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 20px; }
+    .toast { color: #4ade80; font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 20px; }
 
     footer {
-      margin-top: 64px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 32px 32px 0 0; padding: 44px 24px 28px; color: #8e8e93;
+      margin-top: 72px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 40px 40px 0 0; padding: 48px 24px 32px; color: #8e8e93; text-align: center;
     }
-    .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
-    .foot-grid h4 { margin: 0 0 12px; color: #fff; font-size: 15px; }
-    .foot-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-    .foot-bottom { text-align: center; margin-top: 28px; font-size: 13px; color: #71717a; }
 
     @media (max-width: 820px) {
       .packages-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero { height: auto; padding-top: 74px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <nav class="nav-pill">
-        <a href="#top">الرئيسية</a>
-        <a href="#rules-section">القوانين</a>
-        <a href="#packages-section">الباقات</a>
-        <a href="#apply-section">التقديم</a>
-        <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد</a>
+      <nav class="nav-pill" aria-label="التنقل الرئيسي">
+        <button class="nav-btn active" type="button" data-view="rules">القوانين</button>
+        <button class="nav-btn" type="button" data-view="packages">الباقات</button>
+        <button class="nav-btn" type="button" data-view="apply">التقديم</button>
       </nav>
-      <a class="btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">انضم لديسكورد الألفي</a>
+      <a class="btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد الألفي</a>
     </div>
   </header>
 
-  <section class="hero" id="top">
+  <section class="hero">
     <div class="container hero-content">
       <div>
         <span class="tag">ELA RP • OFFICIAL SERVER PORTAL</span>
-        <h1>الألفي | ELA — القوانين والباقات والتقديم</h1>
-        <p>كل قسم مستقل بذاته: القوانين أولاً، ثم الباقات لوحدها، ثم نموذج التقديم لوحده.</p>
+        <h1 id="heroTitle">قوانين سيرفر الألفي الرسمية</h1>
+        <p id="heroSub">دخولك إلى مدينة الألفي يُعد إقراراً رسمياً بالاطلاع على القوانين والالتزام بها.</p>
       </div>
       <div class="countdown" aria-label="العد التنازلي للإطلاق">
         <div class="cd-box"><strong id="cd-d">00</strong><span>يوم</span></div>
@@ -204,8 +210,8 @@
   </section>
 
   <main class="container">
-    <!-- 1. القوانين -->
-    <section id="rules-section">
+    <!-- عرض 1: القوانين فقط -->
+    <section id="view-rules">
       <div class="tabs-wrap">
         <div class="tabs" role="tablist">
           <button class="tab-btn active" data-cat="general">القوانين العامة</button>
@@ -224,7 +230,7 @@
       </div>
 
       <div class="toolbar">
-        <input id="searchInput" class="search" type="search" placeholder="ابحث في قوانين هذا القسم (مثال: NLR, RDM, التذاكر)..." />
+        <input id="searchInput" class="search" type="search" placeholder="ابحث في قوانين هذا القسم..." />
         <div style="display:flex; gap:8px;">
           <button class="action-btn" id="openAllBtn" type="button">فتح الكل</button>
           <button class="action-btn" id="closeAllBtn" type="button">إغلاق الكل</button>
@@ -234,121 +240,101 @@
       <div class="rules-list" id="rulesList"></div>
     </section>
 
-    <!-- 2. الباقات (مستقلة تماماً) -->
-    <section class="section-box" id="packages-section">
-      <span class="tag">ELA PACKAGES</span>
-      <h2 style="margin:6px 0 4px;">الباقات</h2>
-      <p style="margin:0; font-size:13px; color:#a3a3a3;">قسم الباقات مستقل عن التقديم؛ اختيارك هنا ينقلك مباشرة إلى خانة الباقة في نموذج التقديم.</p>
-
+    <!-- عرض 2: الباقات فقط (بدون التقديم) -->
+    <section id="view-packages" class="hidden-view">
       <div class="packages-grid">
         <article class="package-card">
           <div>
+            <span class="tag">TIER 01</span>
             <h3>الباقة الأساسية</h3>
             <p>تفعيل الوايت ليست للشخصية الرئيسية ومراجعة قياسية للتذكرة.</p>
           </div>
           <div>
             <div class="package-tier">الفئة الأولى</div>
-            <button class="action-btn" type="button" onclick="selectPackage('الباقة الأساسية')">اختيار الباقة الأساسية</button>
+            <button class="action-btn" type="button" onclick="goApplyWithPackage('الباقة الأساسية')">الانتقال للتقديم بهذه الباقة</button>
           </div>
         </article>
 
         <article class="package-card featured">
           <div>
+            <span class="tag">TIER 02</span>
             <h3>باقة المدينة</h3>
             <p>أولوية مراجعة أسرع ودعم إعداد الشخصية وأولوية دخول في الذروة.</p>
           </div>
           <div>
             <div class="package-tier">الفئة الثانية</div>
-            <button class="action-btn" type="button" onclick="selectPackage('باقة المدينة')">اختيار باقة المدينة</button>
+            <button class="action-btn" type="button" onclick="goApplyWithPackage('باقة المدينة')">الانتقال للتقديم بهذه الباقة</button>
           </div>
         </article>
 
         <article class="package-card">
           <div>
+            <span class="tag">TIER 03</span>
             <h3>باقة النخبة</h3>
             <p>أولوية قصوى ومراجعة قصة مفصلة وشارة دعم داخل الديسكورد.</p>
           </div>
           <div>
             <div class="package-tier">الفئة الثالثة</div>
-            <button class="action-btn" type="button" onclick="selectPackage('باقة النخبة')">اختيار باقة النخبة</button>
+            <button class="action-btn" type="button" onclick="goApplyWithPackage('باقة النخبة')">الانتقال للتقديم بهذه الباقة</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. التقديم (مستقل تماماً) -->
-    <section class="section-box" id="apply-section">
-      <span class="tag">WHITELIST APPLICATION</span>
-      <h2 style="margin:6px 0 4px;">التقديم</h2>
-      <p style="margin:0; font-size:13px; color:#a3a3a3;">قسم التقديم مستقل لتوليد ملخص التذكرة ونسخه وإرساله داخل ديسكورد.</p>
+    <!-- عرض 3: التقديم فقط -->
+    <section id="view-apply" class="hidden-view">
+      <div class="panel">
+        <span class="tag">WHITELIST APPLICATION</span>
+        <h2 style="margin:6px 0 4px;">نموذج التقديم والوايت ليست</h2>
+        <p style="margin:0; font-size:13px; color:#a3a3a3;">املأ البيانات لتوليد ملخص التذكرة ونسخه وإرساله في ديسكورد.</p>
 
-      <form id="applyForm">
-        <div class="form-grid">
-          <div>
-            <label for="discordUser">يوزر الديسكورد</label>
-            <input id="discordUser" required placeholder="مثال: username" />
+        <form id="applyForm">
+          <div class="form-grid">
+            <div>
+              <label for="discordUser">يوزر الديسكورد</label>
+              <input id="discordUser" required placeholder="مثال: username" />
+            </div>
+            <div>
+              <label for="charName">اسم الشخصية (IC)</label>
+              <input id="charName" required placeholder="الاسم الأول والأخير بالإنجليزية" />
+            </div>
+            <div>
+              <label for="packageChoice">الباقة المختارة</label>
+              <select id="packageChoice">
+                <option value="الباقة الأساسية">الباقة الأساسية</option>
+                <option value="باقة المدينة">باقة المدينة</option>
+                <option value="باقة النخبة">باقة النخبة</option>
+              </select>
+            </div>
+            <div>
+              <label for="roleChoice">المسار</label>
+              <select id="roleChoice">
+                <option value="مدني">مدني</option>
+                <option value="الشرطة">الشرطة</option>
+                <option value="الإسعاف">الإسعاف</option>
+                <option value="عصابة">عصابة</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="story">نبذة عن الشخصية وموقف رول بلاي</label>
+              <textarea id="story" required placeholder="اكتب خلفية مختصرة وكيف تتصرف في موقف توتر..."></textarea>
+            </div>
           </div>
-          <div>
-            <label for="charName">اسم الشخصية (IC)</label>
-            <input id="charName" required placeholder="الاسم الأول والأخير بالإنجليزية" />
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn-discord" type="submit">توليد ملخص التقديم</button>
+            <button class="action-btn" type="button" id="copySummary">نسخ الملخص</button>
+            <a class="action-btn" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة في ديسكورد</a>
           </div>
-          <div>
-            <label for="packageChoice">الباقة المختارة</label>
-            <select id="packageChoice">
-              <option value="الباقة الأساسية">الباقة الأساسية</option>
-              <option value="باقة المدينة">باقة المدينة</option>
-              <option value="باقة النخبة">باقة النخبة</option>
-            </select>
-          </div>
-          <div>
-            <label for="roleChoice">المسار</label>
-            <select id="roleChoice">
-              <option value="مدني">مدني</option>
-              <option value="الشرطة">الشرطة</option>
-              <option value="الإسعاف">الإسعاف</option>
-              <option value="عصابة">عصابة</option>
-            </select>
-          </div>
-          <div class="full">
-            <label for="story">نبذة عن الشخصية وموقف رول بلاي</label>
-            <textarea id="story" required placeholder="اكتب خلفية مختصرة وكيف تتصرف في موقف توتر دون كسر القوانين..."></textarea>
-          </div>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <button class="btn-discord" type="submit">توليد ملخص التقديم</button>
-          <button class="action-btn" type="button" id="copySummary">نسخ الملخص</button>
-          <a class="action-btn" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة في ديسكورد</a>
-        </div>
-        <div class="toast" id="toast"></div>
-        <div class="summary" id="summaryBox">سيظهر ملخص التقديم هنا بعد التوليد.</div>
-      </form>
+          <div class="toast" id="toast"></div>
+          <div class="summary" id="summaryBox">سيظهر ملخص التقديم هنا بعد التوليد.</div>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="foot-grid">
-      <div>
-        <h4>روابط الموقع</h4>
-        <ul>
-          <li><a href="#top">الرئيسية</a></li>
-          <li><a href="#rules-section">القوانين</a></li>
-          <li><a href="#packages-section">الباقات</a></li>
-          <li><a href="#apply-section">التقديم</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>الدعم والمجتمع</h4>
-        <ul>
-          <li><a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">سيرفر الديسكورد</a></li>
-          <li><a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">تذاكر الدعم الفني</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color:#F59E0B;">ELA RP — الألفي</h4>
-        <p style="margin:0; font-size:13px; line-height:1.7;">مجتمع عربي لتجربة حياة واقعية منظمة على FiveM بمعايير واضحة.</p>
-      </div>
-    </div>
-    <div class="foot-bottom">جميع الحقوق محفوظة © 2026 <strong style="color:#d4d4d8;">ELA RP — الألفي</strong></div>
+    جميع الحقوق محفوظة © 2026 <strong style="color:#d4d4d8;">ELA RP — الألفي</strong> •
+    <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer" style="color:#FFBB58;">discord.gg/mZdebhzCD</a>
   </footer>
 
   <script>
@@ -419,6 +405,34 @@
       ]
     };
 
+    const VIEW_META = {
+      rules: { title: "قوانين سيرفر الألفي الرسمية", sub: "دخولك إلى مدينة الألفي يُعد إقراراً رسمياً بالاطلاع على القوانين والالتزام بها." },
+      packages: { title: "الباقات الرسمية — الألفي", sub: "اختر الباقة المناسبة ثم انتقل إلى صفحة التقديم." },
+      apply: { title: "التقديم والوايت ليست — الألفي", sub: "ولّد ملخص التذكرة وانسخه لإرساله داخل ديسكورد." }
+    };
+
+    function switchView(view) {
+      ["rules", "packages", "apply"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden-view", v !== view);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      document.getElementById("heroTitle").textContent = VIEW_META[view].title;
+      document.getElementById("heroSub").textContent = VIEW_META[view].sub;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    function goApplyWithPackage(pkg) {
+      document.getElementById("packageChoice").value = pkg;
+      switchView("apply");
+      document.getElementById("toast").textContent = `تم اختيار الباقة: ${pkg}`;
+    }
+
     let activeCat = "general";
     const listEl = document.getElementById("rulesList");
     const searchEl = document.getElementById("searchInput");
@@ -455,12 +469,6 @@
     searchEl.addEventListener("input", renderRules);
     document.getElementById("openAllBtn").addEventListener("click", () => document.querySelectorAll(".acc").forEach(a => a.classList.add("open")));
     document.getElementById("closeAllBtn").addEventListener("click", () => document.querySelectorAll(".acc").forEach(a => a.classList.remove("open")));
-
-    function selectPackage(pkgName) {
-      document.getElementById("packageChoice").value = pkgName;
-      document.getElementById("apply-section").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("toast").textContent = `تم تحديد الباقة: ${pkgName}`;
-    }
 
     function tick() {
       const diff = Math.max(0, LAUNCH_TS - Date.now());
