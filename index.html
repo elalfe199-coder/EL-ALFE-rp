@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
-  <title>الألفي | ELA — القوانين والاستور والتقديم</title>
-  <meta name="description" content="البوابة الرسمية لسيرفر الألفي (ELA RP) — القوانين العامة، الشرطة، الإسعاف، العصابات، الاستور، والتقديم." />
+  <title>الألفي | ELA — القوانين والباقات والتقديم</title>
+  <meta name="description" content="البوابة الرسمية لسيرفر الألفي (ELA RP) — القوانين، الباقات، ونموذج التقديم." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -51,7 +51,7 @@
       padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #d4d4d8;
       transition: 0.2s ease;
     }
-    .nav-pill a:hover, .nav-pill a.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .nav-pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
     .btn-discord {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
       background: rgba(255, 187, 88, 0.14); border: 1px solid rgba(255, 187, 88, 0.45);
@@ -59,7 +59,7 @@
     }
 
     .hero {
-      min-height: 270px; display: flex; align-items: flex-end; padding: 34px 0 28px;
+      min-height: 260px; display: flex; align-items: flex-end; padding: 34px 0 28px;
       background:
         radial-gradient(circle at 20% 25%, rgba(255, 187, 88, 0.22), transparent 45%),
         radial-gradient(circle at 80% 15%, rgba(88, 101, 242, 0.16), transparent 45%),
@@ -129,28 +129,30 @@
     .acc.open .acc-body { display: block; padding-top: 14px; }
     .clause { font-size: 13.5px; color: #d4d4d8; line-height: 1.8; margin: 0; }
 
+    /* قسم الباقات المستقل */
     .section-box {
-      margin-top: 34px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px;
+      margin-top: 42px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
-    .store-card {
-      background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .package-card {
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .store-card h3 { margin: 0 0 6px; font-size: 16px; }
-    .store-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .price { color: var(--accent); font-weight: 900; font-size: 14px; }
+    .package-card.featured { border-color: rgba(255, 187, 88, 0.5); }
+    .package-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .package-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .package-tier { color: var(--accent); font-weight: 900; font-size: 14px; margin-bottom: 10px; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    /* قسم التقديم المستقل */
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 12.5px; font-weight: 700; color: #d4d4d8; margin-bottom: 6px; }
     input, select, textarea {
       width: 100%; background: #05060a; border: 1px solid rgba(255,255,255,0.12);
       color: #fff; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px;
     }
-    textarea { min-height: 90px; resize: vertical; }
+    textarea { min-height: 96px; resize: vertical; }
     .summary {
       margin-top: 12px; background: #05060a; border: 1px solid rgba(255, 187, 88, 0.3);
       border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 13px; color: #e5e7eb;
@@ -158,7 +160,7 @@
     .toast { color: #4ade80; font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 20px; }
 
     footer {
-      margin-top: 60px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
+      margin-top: 64px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
       border-radius: 32px 32px 0 0; padding: 44px 24px 28px; color: #8e8e93;
     }
     .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
@@ -167,7 +169,7 @@
     .foot-bottom { text-align: center; margin-top: 28px; font-size: 13px; color: #71717a; }
 
     @media (max-width: 820px) {
-      .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .packages-grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -176,8 +178,8 @@
     <div class="header-inner">
       <nav class="nav-pill">
         <a href="#top">الرئيسية</a>
-        <a href="#rules-section" class="active">القوانين</a>
-        <a href="#store-section">الاستور</a>
+        <a href="#rules-section">القوانين</a>
+        <a href="#packages-section">الباقات</a>
         <a href="#apply-section">التقديم</a>
         <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد</a>
       </nav>
@@ -189,8 +191,8 @@
     <div class="container hero-content">
       <div>
         <span class="tag">ELA RP • OFFICIAL SERVER PORTAL</span>
-        <h1>الألفي | ELA — القوانين والاستور والتقديم</h1>
-        <p>دخولك إلى مدينة الألفي يُعد إقراراً رسمياً بالاطلاع على القوانين والالتزام بها. كل بند يعرض قانوناً واحداً واضحاً ومباشراً.</p>
+        <h1>الألفي | ELA — القوانين والباقات والتقديم</h1>
+        <p>كل قسم مستقل بذاته: القوانين أولاً، ثم الباقات لوحدها، ثم نموذج التقديم لوحده.</p>
       </div>
       <div class="countdown" aria-label="العد التنازلي للإطلاق">
         <div class="cd-box"><strong id="cd-d">00</strong><span>يوم</span></div>
@@ -202,6 +204,7 @@
   </section>
 
   <main class="container">
+    <!-- 1. القوانين -->
     <section id="rules-section">
       <div class="tabs-wrap">
         <div class="tabs" role="tablist">
@@ -215,7 +218,7 @@
       <div class="banner">
         <div>
           <span class="tag">OFFICIAL SERVER RULES</span>
-          <p style="margin:4px 0 0; font-size:13px; color:#d4d4d8;">اضغط على أي بند لعرض نص القانون، أو استخدم البحث وفتح/إغلاق الكل.</p>
+          <p style="margin:4px 0 0; font-size:13px; color:#d4d4d8;">كل بند يحتوي على قانون واحد واضح ومباشر.</p>
         </div>
         <span class="pill-stat" id="clausesCount">19 قانون</span>
       </div>
@@ -231,72 +234,53 @@
       <div class="rules-list" id="rulesList"></div>
     </section>
 
-    <section class="section-box" id="store-section">
-      <span class="tag">ELA STORE</span>
-      <h2 style="margin:6px 0 4px;">الاستور والباقات</h2>
-      <p style="margin:0; font-size:13px; color:#a3a3a3;">اختر الباقة أو الخدمة الفردية ليتم إضافتها تلقائياً في نموذج التقديم.</p>
+    <!-- 2. الباقات (مستقلة تماماً) -->
+    <section class="section-box" id="packages-section">
+      <span class="tag">ELA PACKAGES</span>
+      <h2 style="margin:6px 0 4px;">الباقات</h2>
+      <p style="margin:0; font-size:13px; color:#a3a3a3;">قسم الباقات مستقل عن التقديم؛ اختيارك هنا ينقلك مباشرة إلى خانة الباقة في نموذج التقديم.</p>
 
-      <div class="grid-3">
-        <div class="store-card">
+      <div class="packages-grid">
+        <article class="package-card">
           <div>
             <h3>الباقة الأساسية</h3>
-            <p>تفعيل الوايت ليست للشخصية الرئيسية ومراجعة قياسية.</p>
+            <p>تفعيل الوايت ليست للشخصية الرئيسية ومراجعة قياسية للتذكرة.</p>
           </div>
           <div>
-            <div class="price">باقة 1</div>
-            <button class="action-btn" type="button" onclick="pickItem('الباقة الأساسية')">اختيار الباقة</button>
+            <div class="package-tier">الفئة الأولى</div>
+            <button class="action-btn" type="button" onclick="selectPackage('الباقة الأساسية')">اختيار الباقة الأساسية</button>
           </div>
-        </div>
-        <div class="store-card">
+        </article>
+
+        <article class="package-card featured">
           <div>
             <h3>باقة المدينة</h3>
-            <p>أولوية مراجعة أسرع ودعم إعداد الشخصية وأولوية في الذروة.</p>
+            <p>أولوية مراجعة أسرع ودعم إعداد الشخصية وأولوية دخول في الذروة.</p>
           </div>
           <div>
-            <div class="price">باقة 2</div>
-            <button class="action-btn" type="button" onclick="pickItem('باقة المدينة')">اختيار الباقة</button>
+            <div class="package-tier">الفئة الثانية</div>
+            <button class="action-btn" type="button" onclick="selectPackage('باقة المدينة')">اختيار باقة المدينة</button>
           </div>
-        </div>
-        <div class="store-card">
+        </article>
+
+        <article class="package-card">
           <div>
             <h3>باقة النخبة</h3>
             <p>أولوية قصوى ومراجعة قصة مفصلة وشارة دعم داخل الديسكورد.</p>
           </div>
           <div>
-            <div class="price">باقة 3</div>
-            <button class="action-btn" type="button" onclick="pickItem('باقة النخبة')">اختيار الباقة</button>
+            <div class="package-tier">الفئة الثالثة</div>
+            <button class="action-btn" type="button" onclick="selectPackage('باقة النخبة')">اختيار باقة النخبة</button>
           </div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="store-card">
-          <div>
-            <h3>إضافة شخصية إضافية</h3>
-            <p>فتح سلوت إضافي بعد مراجعة الإدارة.</p>
-          </div>
-          <div>
-            <div class="price">خدمة فردية</div>
-            <button class="action-btn" type="button" onclick="pickItem('خدمة: إضافة شخصية إضافية')">إضافة للتقديم</button>
-          </div>
-        </div>
-        <div class="store-card">
-          <div>
-            <h3>مراجعة وتعديل قصة RP</h3>
-            <p>تنقيح خلفية الشخصية لتتوافق مع قوانين السيرفر.</p>
-          </div>
-          <div>
-            <div class="price">خدمة فردية</div>
-            <button class="action-btn" type="button" onclick="pickItem('خدمة: مراجعة وتعديل قصة RP')">إضافة للتقديم</button>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
+    <!-- 3. التقديم (مستقل تماماً) -->
     <section class="section-box" id="apply-section">
       <span class="tag">WHITELIST APPLICATION</span>
-      <h2 style="margin:6px 0 4px;">نموذج التقديم</h2>
-      <p style="margin:0; font-size:13px; color:#a3a3a3;">املأ البيانات لتوليد ملخص التقديم ونسخه مباشرة داخل تذكرة الديسكورد.</p>
+      <h2 style="margin:6px 0 4px;">التقديم</h2>
+      <p style="margin:0; font-size:13px; color:#a3a3a3;">قسم التقديم مستقل لتوليد ملخص التذكرة ونسخه وإرساله داخل ديسكورد.</p>
 
       <form id="applyForm">
         <div class="form-grid">
@@ -309,13 +293,11 @@
             <input id="charName" required placeholder="الاسم الأول والأخير بالإنجليزية" />
           </div>
           <div>
-            <label for="trackChoice">الباقة / الخدمة</label>
-            <select id="trackChoice">
+            <label for="packageChoice">الباقة المختارة</label>
+            <select id="packageChoice">
               <option value="الباقة الأساسية">الباقة الأساسية</option>
               <option value="باقة المدينة">باقة المدينة</option>
               <option value="باقة النخبة">باقة النخبة</option>
-              <option value="خدمة: إضافة شخصية إضافية">خدمة: إضافة شخصية إضافية</option>
-              <option value="خدمة: مراجعة وتعديل قصة RP">خدمة: مراجعة وتعديل قصة RP</option>
             </select>
           </div>
           <div>
@@ -333,7 +315,7 @@
           </div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <button class="btn-discord" type="submit">توليد الملخص</button>
+          <button class="btn-discord" type="submit">توليد ملخص التقديم</button>
           <button class="action-btn" type="button" id="copySummary">نسخ الملخص</button>
           <a class="action-btn" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة في ديسكورد</a>
         </div>
@@ -349,8 +331,8 @@
         <h4>روابط الموقع</h4>
         <ul>
           <li><a href="#top">الرئيسية</a></li>
-          <li><a href="#rules-section">القوانين واللوائح</a></li>
-          <li><a href="#store-section">الاستور والباقات</a></li>
+          <li><a href="#rules-section">القوانين</a></li>
+          <li><a href="#packages-section">الباقات</a></li>
           <li><a href="#apply-section">التقديم</a></li>
         </ul>
       </div>
@@ -474,10 +456,10 @@
     document.getElementById("openAllBtn").addEventListener("click", () => document.querySelectorAll(".acc").forEach(a => a.classList.add("open")));
     document.getElementById("closeAllBtn").addEventListener("click", () => document.querySelectorAll(".acc").forEach(a => a.classList.remove("open")));
 
-    function pickItem(name) {
-      document.getElementById("trackChoice").value = name;
+    function selectPackage(pkgName) {
+      document.getElementById("packageChoice").value = pkgName;
       document.getElementById("apply-section").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("toast").textContent = `تم اختيار: ${name}`;
+      document.getElementById("toast").textContent = `تم تحديد الباقة: ${pkgName}`;
     }
 
     function tick() {
@@ -499,7 +481,7 @@
         "📋 تقديم — الألفي | ELA",
         `• الديسكورد: ${document.getElementById("discordUser").value.trim()}`,
         `• اسم الشخصية: ${document.getElementById("charName").value.trim()}`,
-        `• الباقة / الخدمة: ${document.getElementById("trackChoice").value}`,
+        `• الباقة: ${document.getElementById("packageChoice").value}`,
         `• المسار: ${document.getElementById("roleChoice").value}`,
         `• النبذة: ${document.getElementById("story").value.trim()}`,
         `• الديسكورد: ${DISCORD_URL}`
@@ -512,7 +494,7 @@
         await navigator.clipboard.writeText(summaryBox.textContent);
         toast.textContent = "تم نسخ الملخص.";
       } catch {
-        toast.textContent = "انسخ النص يدويًا من المربع.";
+        toast.textContent = "انسخ النص يدويًا.";
       }
     });
 
