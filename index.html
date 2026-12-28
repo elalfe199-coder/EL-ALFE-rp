@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الألفي | ELA — بوابة التقديم والوايت ليست</title>
-  <meta name="description" content="بوابة التقديم الرسمية لسيرفر الألفي (ELA RP) — اختيار المسار، تعبئة نموذج الوايت ليست، استعراض الباقات، والانضمام إلى ديسكورد." />
+  <title>الألفي | ELA — بوابة التقديم والقوانين</title>
+  <meta name="description" content="بوابة التقديم الرسمية لسيرفر الألفي (ELA RP) — القوانين، اختيار المسار، تعبئة نموذج الوايت ليست، استعراض الباقات، والانضمام إلى ديسكورد." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -18,7 +18,6 @@
       --muted: #9aa7bd;
       --accent: #e5b84b;
       --accent-2: #f5d37e;
-      --danger: #ef4444;
       --ok: #22c55e;
       --radius: 16px;
     }
@@ -43,7 +42,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -98,7 +96,7 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover { transform: translateY(-1px); border-color: rgba(229, 184, 75, 0.5); }
@@ -115,7 +113,6 @@
       color: #fff;
     }
 
-    /* Hero */
     .hero {
       padding: 54px 0 32px;
       display: grid;
@@ -174,60 +171,65 @@
       color: var(--accent-2);
     }
 
-    /* Sections */
     section { padding: 28px 0; }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
+    h2 { margin: 0 0 14px; font-size: 1.5rem; font-weight: 800; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
+    .price { font-size: 1.6rem; font-weight: 900; color: var(--accent-2); margin: 8px 0 12px; }
 
-    .price {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--accent-2);
-      margin: 8px 0 12px;
-    }
-
-    ul.clean {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 18px;
-    }
-
+    ul.clean { list-style: none; padding: 0; margin: 0 0 18px; }
     ul.clean li {
-      padding: 6px 0;
+      padding: 8px 0;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
       color: var(--muted);
     }
+    ul.clean li strong { color: var(--text); }
+
+    /* Rules Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
+      border-color: transparent;
+    }
+
+    .rules-panel { display: none; }
+    .rules-panel.active { display: block; }
+
+    .privacy-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(229, 184, 75, 0.09);
+      border: 1px solid rgba(229, 184, 75, 0.3);
+      color: var(--accent-2);
+      font-size: 0.92rem;
+    }
 
     /* Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .full { grid-column: 1 / -1; }
 
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
 
     input, select, textarea {
       width: 100%;
@@ -252,12 +254,7 @@
       font-size: 0.92rem;
     }
 
-    .toast {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--ok);
-      min-height: 24px;
-    }
+    .toast { margin-top: 10px; font-size: 0.9rem; color: var(--ok); min-height: 24px; }
 
     footer {
       margin-top: 40px;
@@ -281,6 +278,7 @@
         <span>الألفي | ELA</span>
       </a>
       <nav class="nav-links">
+        <a class="btn" href="#rules">القوانين</a>
         <a class="btn" href="#packages">الباقات</a>
         <a class="btn" href="#services">خدمات فردية</a>
         <a class="btn btn-primary" href="#apply">قدّم الآن</a>
@@ -295,10 +293,11 @@
         <span class="badge">FiveM RP • العمر المطلوب +16</span>
         <h1>بوابة التقديم والوايت ليست لسيرفر الألفي</h1>
         <p class="muted">
-          اختر مسارك، املأ بيانات شخصيتك بدقة، انسخ ملخص التقديم، وافتح تذكرة داخل سيرفر الديسكورد الرسمي لإتمام المراجعة.
+          راجع قوانين السيرفر، اختر مسارك، املأ بيانات شخصيتك بدقة، انسخ ملخص التقديم، وافتح تذكرة داخل سيرفر الديسكورد الرسمي لإتمام المراجعة.
         </p>
         <div class="nav-links" style="margin-top: 18px;">
           <a class="btn btn-primary" href="#apply">ابدأ التقديم</a>
+          <a class="btn" href="#rules">قراءة القوانين</a>
           <a class="btn btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">انضم لديسكورد</a>
         </div>
       </div>
@@ -314,6 +313,78 @@
         <p class="muted" style="margin-top: 14px; font-size: 0.9rem;">
           القبول النهائي يتم بعد مراجعة التذكرة داخل الديسكورد والالتزام بقوانين الرول بلاي.
         </p>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2>قوانين السيرفر</h2>
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="general">القوانين العامة</button>
+          <button class="tab-btn" type="button" data-tab="gangs">قوانين العصابات</button>
+          <button class="tab-btn" type="button" data-tab="police">قوانين الشرطة</button>
+          <button class="tab-btn" type="button" data-tab="civilians">قوانين المدنيين</button>
+          <button class="tab-btn" type="button" data-tab="ems">قوانين المسعفين</button>
+        </div>
+
+        <div class="rules-panel active" id="panel-general">
+          <ul class="clean">
+            <li><strong>الالتزام بالرول بلاي (IC / OOC):</strong> ممنوع خلط الكلام خارج الشخصية داخل اللعبة؛ استخدم القنوات المخصصة للدعم فقط.</li>
+            <li><strong>السن والاحترام:</strong> الالتزام بالحد الأدنى للعمر (16+) واحترام جميع اللاعبين والإدارة دون إساءة أو عنصرية.</li>
+            <li><strong>ممنوعات اللعب:</strong> يُمنع استخدام الغش أو الثغرات (Bugs) أو البرامج الخارجية؛ والإبلاغ عن الثغرات واجب.</li>
+            <li><strong>قيمة الحياة (NVL):</strong> حافظ على حياة شخصيتك ولا تتصرف بتهور غير منطقي تحت التهديد المباشر.</li>
+            <li><strong>القتل والصدم العشوائي (RDM / VDM):</strong> ممنوع القتل أو الصدم بالمركبات بدون تمهيد رول بلاي وسبب واضح.</li>
+            <li><strong>العودة للمشهد (NLR):</strong> بعد الإغماء أو العلاج الكامل، لا تتذكر تفاصيل الاشتباك السابق ولا تعُد لنفس المكان فوراً.</li>
+            <li><strong>الميتا جيمنج (Meta Gaming):</strong> ممنوع استخدام معلومات من بثوث أو ديسكورد أو شات خارجي داخل الشخصية.</li>
+            <li><strong>قوة الرول بلاي (Powergaming):</strong> ممنوع إجبار الآخرين على سيناريوهات مستحيلة أو استخدام ميكانيكيات غير واقعية.</li>
+            <li><strong>المناطق الآمنة (Greenzones):</strong> ممنوع الخطف أو السرقة أو إطلاق النار داخل المناطق الآمنة المعتمدة.</li>
+            <li><strong>الخروج أثناء السيناريو (Combat Logging):</strong> ممنوع الخروج من اللعبة أثناء مطاردة أو اشتباك أو استجواب.</li>
+          </ul>
+        </div>
+
+        <div class="rules-panel" id="panel-gangs">
+          <ul class="clean">
+            <li><strong>العدد والهوية:</strong> الالتزام بالحد الأقصى المسموح لأعضاء العصابة في الاشتباك، وتمييز الزي أو الألوان بوضوح.</li>
+            <li><strong>العداوات والتمهيد:</strong> أي حرب أو اشتباك بين عصابتين يحتاج سبباً وتوثيقاً حسب نظام الإدارة.</li>
+            <li><strong>السرقة والخطف:</strong> يُمنع خطف أو سرقة نفس الشخص بشكل متكرر أو تفريغ الممتلكات خارج منطق السيناريو.</li>
+            <li><strong>التفاوض مع الرهائن:</strong> الرهينة له قيمة في السيناريو؛ ممنوع قتله بلا سبب إذا كانت المطالب قابلة للتفاوض.</li>
+            <li><strong>المقرات والاستفزاز:</strong> ممنوع التخييم داخل مقرات العصابات الأخرى أو استفزاز الشرطة عند مراكزها بلا مبرر.</li>
+            <li><strong>الولاء والانضمام:</strong> الالتزام بفترة الانتظار عند تغيير العصابة أو تركها لتفادي تسريب المعلومات.</li>
+          </ul>
+        </div>
+
+        <div class="rules-panel" id="panel-police">
+          <ul class="clean">
+            <li><strong>التناسب في القوة:</strong> التدرج في استخدام القوة (نداء ← صاعق/هراوة ← سلاح ناري) حسب مستوى التهديد.</li>
+            <li><strong>الإجراءات والعدالة:</strong> الالتزام بقراءة الحقوق وتوثيق التهم وعدم تلفيق القضايا أو إساءة استخدام الصلاحيات.</li>
+            <li><strong>الفساد (Corruption):</strong> ممنوع نهائياً إلا بموافقة إدارة عليا وسيناريو مكتوب ومحدد الحدود.</li>
+            <li><strong>المطاردات والتمركز:</strong> الالتزام بعدد الوحدات المسموح في المطاردة وتجنب الصدم المتعمد غير المبرر.</li>
+            <li><strong>التعامل مع الطوارئ:</strong> عدم عرقلة الطواقم الطبية أثناء الإنقاذ إلا في حالات خطر مؤكدة ومعلنة.</li>
+          </ul>
+        </div>
+
+        <div class="rules-panel" id="panel-civilians">
+          <ul class="clean">
+            <li><strong>الواقعية في العمل:</strong> الالتزام بوظائف المدينة القانونية وعدم استغلال مهام العمل لتغطية أنشطة إجرامية متكررة.</li>
+            <li><strong>التعاون مع الطوارئ:</strong> إفساح الطريق لسيارات الإسعاف والشرطة والابتعاد عن مسرح الحادث وقت التحقيق.</li>
+            <li><strong>التدخل العشوائي (Third-Party):</strong> ممنوع الدخول في اشتباك عصابات أو شرطة لست طرفاً فيه لمجرد الفضول أو اللوت.</li>
+            <li><strong>الملكية والتجارة:</strong> احترام عقود العمل والإيجار والبيع والشراء داخل المدينة.</li>
+          </ul>
+        </div>
+
+        <div class="rules-panel" id="panel-ems">
+          <ul class="clean">
+            <li><strong>الحياد التام:</strong> المسعف لا ينحاز لأي عصابة أو جهة؛ علاج الجميع يتم حسب الأولوية الطبية.</li>
+            <li><strong>السلامة أولاً:</strong> لا تدخل منطقة إطلاق نار نشطة إلا بعد تأمينها من الشرطة أو بإذن واضح.</li>
+            <li><strong>عدم المشاركة القتالية:</strong> يُمنع حمل السلاح كعنصر اشتباك أو نقل أسلحة وممنوعات للعصابات.</li>
+            <li><strong>السرية الطبية:</strong> احترام خصوصية الحالات وعدم تسريب مواقع المصابين للجهات غير المختصة.</li>
+            <li><strong>توثيق العلاج:</strong> الالتزام بآلية الإسعاف والنقل للمستشفى وعدم تجاوز الإصابات البليغة دون رول بلاي مناسب.</li>
+          </ul>
+        </div>
+
+        <div class="privacy-note">
+          🔒 <strong>الخصوصية داخل اللعبة:</strong> تم إخفاء Steam Hex والعمر من واجهات اللعب والهويات العامة؛ وتبقى المعرّفات محصورة في سجلات الإدارة فقط.
+        </div>
       </div>
     </section>
 
@@ -440,6 +511,15 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.rules-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
 
     function selectPackage(name) {
       const select = document.getElementById('packageChoice');
