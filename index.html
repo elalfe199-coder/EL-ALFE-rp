@@ -3,828 +3,485 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الألفي | ELA — بوابة التقديم والوايت ليست والقوانين</title>
-  <meta name="description" content="البوابة الرسمية لسيرفر الألفي EL ALFE RP — التقديم على الوايت ليست، القوانين (+16)، المسارات، والباقات." />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts: Cairo & Inter -->
+  <title>الألفي | ELA — بوابة التقديم والوايت ليست</title>
+  <meta name="description" content="بوابة التقديم الرسمية لسيرفر الألفي (ELA RP) — اختيار المسار، تعبئة نموذج الوايت ليست، استعراض الباقات، والانضمام إلى ديسكورد." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ela-black: #05070a;
-      --ela-surface: #090d14;
-      --ela-card: #0c121d;
-      --ela-blue: #2563eb;
-      --ela-blue-bright: #38bdf8;
-      --ela-glow: rgba(37, 99, 235, 0.34);
-      --ela-border: rgba(56, 189, 248, 0.22);
+      --bg: #070a10;
+      --surface: #0e1420;
+      --surface-2: #141c2c;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #e5b84b;
+      --accent-2: #f5d37e;
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      background-color: var(--ela-black);
-      color: #f1f5f9;
-      overflow-x: hidden;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(229, 184, 75, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
     }
 
-    .ela-bg {
-      background-color: var(--ela-black);
-      background-image:
-        radial-gradient(ellipse 68% 45% at 82% 0%, rgba(37, 99, 235, 0.22), transparent 62%),
-        radial-gradient(ellipse 52% 40% at 14% 58%, rgba(14, 165, 233, 0.14), transparent 65%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(5, 7, 10, 0.98));
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
     }
 
-    .ela-panel {
-      background: linear-gradient(180deg, rgba(12, 18, 29, 0.94) 0%, rgba(5, 7, 10, 0.98) 100%);
-      border: 1px solid var(--ela-border);
-      backdrop-filter: blur(12px);
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 10, 16, 0.82);
+      border-bottom: 1px solid var(--border);
     }
 
-    .ela-btn {
-      background: linear-gradient(135deg, var(--ela-blue-bright), var(--ela-blue));
-      color: #030712;
-      box-shadow: 0 10px 28px -8px var(--ela-glow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
     }
 
-    .ela-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 14px 34px -6px var(--ela-glow);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.1rem;
     }
 
-    .ela-card {
-      background: linear-gradient(180deg, rgba(13, 20, 34, 0.94) 0%, rgba(4, 6, 10, 0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
-    .ela-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 18px 40px -18px var(--ela-glow);
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
-    .ela-badge {
-      background: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .modal-overlay {
-      background: rgba(0, 2, 6, 0.86);
-      backdrop-filter: blur(10px);
+    .btn:hover { transform: translateY(-1px); border-color: rgba(229, 184, 75, 0.5); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
+      border: none;
     }
 
-    .font-mono-num {
-      font-family: 'Inter', monospace;
-      font-variant-numeric: tabular-nums;
+    .btn-discord {
+      background: #5865f2;
+      border-color: #5865f2;
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(20, 28, 44, 0.85), rgba(14, 20, 32, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(229, 184, 75, 0.14);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .muted { color: var(--muted); }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--accent-2);
+    }
+
+    /* Sections */
+    section { padding: 28px 0; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent-2);
+      margin: 8px 0 12px;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+    }
+
+    ul.clean li {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .summary-box {
+      margin-top: 18px;
+      background: var(--bg);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 24px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 26px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="ela-bg min-h-screen antialiased selection:bg-sky-400 selection:text-slate-950">
-
-  <!-- ==================== TOP HEADER ==================== -->
-  <header class="sticky top-0 z-40 border-b border-sky-500/20 bg-black/90 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button type="button" onclick="showView('home')" class="flex items-center gap-3 shrink-0 cursor-pointer text-right">
-        <div class="w-10 h-10 rounded-xl overflow-hidden border border-sky-400/40 bg-black flex items-center justify-center">
-          <img
-            src="logo.png"
-            alt="شعار الألفي ELA"
-            class="w-full h-full object-cover"
-            onerror="if(!this.dataset.f){this.dataset.f='1';this.src='1a886a19-f821-4a21-8315-0ac59816a7f8.jfif';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
-          />
-          <span class="hidden text-xs font-black text-sky-400">ELA</span>
-        </div>
-        <div class="leading-tight">
-          <div class="text-sm sm:text-base font-black text-white">الألفي | ELA</div>
-          <div class="text-[11px] font-semibold text-sky-400 font-mono-num">EL ALFE RP</div>
-        </div>
-      </button>
-
-      <nav class="hidden lg:flex items-center gap-6 text-xs sm:text-sm font-bold text-slate-300">
-        <button type="button" onclick="goSection('steps')" class="hover:text-sky-400 transition-colors cursor-pointer">الخطوات</button>
-        <button type="button" onclick="goSection('paths')" class="hover:text-sky-400 transition-colors cursor-pointer">المسارات</button>
-        <button type="button" onclick="goSection('features')" class="hover:text-sky-400 transition-colors cursor-pointer">المميزات</button>
-        <button type="button" onclick="goSection('packages')" class="hover:text-sky-400 transition-colors cursor-pointer">الباقات</button>
-        <button type="button" onclick="showView('rules')" class="hover:text-sky-400 transition-colors cursor-pointer">القوانين (+16)</button>
-        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center gap-1.5">
-          <i class="fa-brands fa-discord text-sky-400"></i>
-          <span>ديسكورد</span>
-        </a>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="شعار الألفي ELA" onerror="this.style.display='none'" />
+        <span>الألفي | ELA</span>
+      </a>
+      <nav class="nav-links">
+        <a class="btn" href="#packages">الباقات</a>
+        <a class="btn" href="#services">خدمات فردية</a>
+        <a class="btn btn-primary" href="#apply">قدّم الآن</a>
+        <a class="btn btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد</a>
       </nav>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <a
-          data-discord-link
-          href="https://discord.gg/YOUR_INVITE_CODE"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-bold inline-flex items-center gap-1.5"
-        >
-          <i class="fa-brands fa-discord"></i>
-          <span class="hidden sm:inline">ديسكورد</span>
-        </a>
-        <button
-          type="button"
-          onclick="toggleRulesView()"
-          id="mobileRulesBtn"
-          class="lg:hidden px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-bold cursor-pointer"
-        >
-          القوانين
-        </button>
-        <button
-          type="button"
-          onclick="openWhitelistModal()"
-          class="ela-btn px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-black inline-flex items-center gap-2 cursor-pointer"
-        >
-          <i class="fa-solid fa-file-signature"></i>
-          <span>قدّم الآن</span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: HOME PORTAL ==================== -->
-  <main id="view-home" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-16 lg:pb-24">
-    <!-- HERO -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full ela-badge text-xs font-extrabold">
-          <i class="fa-solid fa-shield-halved text-sky-400"></i>
-          <span>بوابة التقديم والباقات الرسمية — ELA</span>
-          <span class="px-2 py-0.5 rounded bg-sky-400/20 text-white font-mono-num">16+</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight text-white leading-[1.15]">
-          ابدأ رحلتك في <span class="text-sky-400">الألفي | ELA</span>
-        </h1>
-
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          سيرفر FiveM Roleplay بهوية زرقاء وسوداء متكاملة، نظام Whitelist منظم، ومقابلات صوتية سريعة لضمان تجربة لعب مستقرة. التقديم متاح من عمر <strong class="text-sky-400">16 سنة فما فوق</strong>.
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <span class="badge">FiveM RP • العمر المطلوب +16</span>
+        <h1>بوابة التقديم والوايت ليست لسيرفر الألفي</h1>
+        <p class="muted">
+          اختر مسارك، املأ بيانات شخصيتك بدقة، انسخ ملخص التقديم، وافتح تذكرة داخل سيرفر الديسكورد الرسمي لإتمام المراجعة.
         </p>
-
-        <!-- Live Launch Countdown -->
-        <div class="ela-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
-            <span>العد التنازلي للإطلاق (31/12/2026)</span>
-          </div>
-          <div id="launchCountdown" class="font-mono-num text-base sm:text-xl font-black text-sky-400" dir="ltr">
-            00d : 00h : 00m : 00s
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-1">
-          <button
-            type="button"
-            onclick="openWhitelistModal()"
-            class="ela-btn px-7 py-3.5 rounded-xl font-black text-sm sm:text-base inline-flex items-center gap-2.5 cursor-pointer"
-          >
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>تقديم الوايت ليست</span>
-          </button>
-
-          <a
-            data-discord-link
-            href="https://discord.gg/YOUR_INVITE_CODE"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-6 py-3.5 rounded-xl ela-panel hover:border-sky-400/60 text-white font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition-colors"
-          >
-            <i class="fa-brands fa-discord text-sky-400"></i>
-            <span>دخول ديسكورد</span>
-          </a>
-
-          <button
-            type="button"
-            onclick="showView('rules')"
-            class="px-6 py-3.5 rounded-xl ela-panel hover:border-sky-400/60 text-white font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition-colors cursor-pointer"
-          >
-            <i class="fa-solid fa-scale-balanced text-sky-400"></i>
-            <span>قوانين السيرفر (+16)</span>
-          </button>
+        <div class="nav-links" style="margin-top: 18px;">
+          <a class="btn btn-primary" href="#apply">ابدأ التقديم</a>
+          <a class="btn btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">انضم لديسكورد</a>
         </div>
       </div>
 
-      <!-- Centerpiece Logo Card -->
-      <div class="lg:col-span-5">
-        <div class="ela-panel rounded-3xl p-6 sm:p-7 relative overflow-hidden shadow-2xl">
-          <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
-          <div class="relative flex flex-col items-center text-center">
-            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl p-2.5 bg-black border border-sky-400/35 flex items-center justify-center">
-              <img
-                src="logo.png"
-                alt="شعار درع الذئب - الألفي EL ALFE RP"
-                class="w-full h-full object-contain rounded-xl"
-                onerror="if(!this.dataset.triedLogo){this.dataset.triedLogo='1';this.src='1a886a19-f821-4a21-8315-0ac59816a7f8.jfif';}else{this.classList.add('hidden');document.getElementById('elaShieldSvg').classList.remove('hidden');}"
-              />
-              <svg id="elaShieldSvg" class="hidden w-28 h-28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <path d="M60 10L102 30V66C102 92 84 106 60 112C36 106 18 92 18 66V30L60 10Z" fill="#05070a" stroke="#38bdf8" stroke-width="3.5"/>
-                <path d="M60 24L88 37V64C88 82 76 92 60 97C44 92 32 82 32 64V37L60 24Z" fill="#0c1526" stroke="#2563eb" stroke-width="2"/>
-                <text x="60" y="68" text-anchor="middle" fill="#38bdf8" font-size="22" font-weight="900" font-family="Cairo, sans-serif">ELA</text>
-              </svg>
-            </div>
+      <div class="card">
+        <span class="badge">العد التنازلي للإطلاق</span>
+        <div class="countdown" id="countdown">
+          <div class="time-box"><strong id="days">00</strong><span class="muted">يوم</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span class="muted">ساعة</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span class="muted">دقيقة</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span class="muted">ثانية</span></div>
+        </div>
+        <p class="muted" style="margin-top: 14px; font-size: 0.9rem;">
+          القبول النهائي يتم بعد مراجعة التذكرة داخل الديسكورد والالتزام بقوانين الرول بلاي.
+        </p>
+      </div>
+    </section>
 
-            <div class="mt-5 w-full space-y-2.5 text-right text-xs sm:text-sm">
-              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-black/70 border border-sky-500/20">
-                <span class="text-slate-400">حالة الوايت ليست</span>
-                <span class="font-extrabold text-sky-400">مفتوح للتقديم</span>
-              </div>
-              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-black/70 border border-sky-500/20">
-                <span class="text-slate-400">الحد الأدنى للعمر</span>
-                <span class="font-mono-num font-bold text-white">16+ سنة</span>
-              </div>
-            </div>
-          </div>
+    <section id="packages">
+      <h2>باقات الدخول والوايت ليست</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>الباقة الأساسية</h3>
+          <div class="price">دخول قياسي</div>
+          <ul class="clean">
+            <li>تفعيل الوايت ليست للشخصية الرئيسية</li>
+            <li>أولوية مراجعة عادية في التذاكر</li>
+            <li>دعم فني أساسي</li>
+          </ul>
+          <button class="btn btn-primary" type="button" onclick="selectPackage('الباقة الأساسية')">اختيار الباقة</button>
+        </div>
+
+        <div class="card" style="border-color: rgba(229, 184, 75, 0.55);">
+          <h3>باقة المدينة</h3>
+          <div class="price">أولوية متقدمة</div>
+          <ul class="clean">
+            <li>تفعيل الوايت ليست + مراجعة أسرع</li>
+            <li>دعم إعداد الشخصية والبداية</li>
+            <li>أولوية دخول في أوقات الذروة</li>
+          </ul>
+          <button class="btn btn-primary" type="button" onclick="selectPackage('باقة المدينة')">اختيار الباقة</button>
+        </div>
+
+        <div class="card">
+          <h3>باقة النخبة</h3>
+          <div class="price">تجربة متكاملة</div>
+          <ul class="clean">
+            <li>أولوية قصوى في المراجعة والدخول</li>
+            <li>مراجعة قصة شخصية مفصلة</li>
+            <li>شارة دعم داخل الديسكورد</li>
+          </ul>
+          <button class="btn btn-primary" type="button" onclick="selectPackage('باقة النخبة')">اختيار الباقة</button>
         </div>
       </div>
     </section>
 
-    <!-- 4-STEP ENTRY TIMELINE -->
-    <section id="steps" class="mt-16 lg:mt-24">
-      <div class="mb-7">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">رحلة الدخول</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">خطوات الانضمام إلى الألفي | ELA</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <div class="ela-card rounded-2xl p-6 relative">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-lg ela-badge font-mono-num text-xs font-black">01</span>
-            <i class="fa-brands fa-discord text-xl text-sky-400"></i>
-          </div>
-          <h3 class="text-lg font-black text-white">انضم إلى ديسكورد</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">ادخل مجتمع الألفي الرسمي للاطلاع على القوانين ومتابعة إشعارات القبول.</p>
-          <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-400 hover:underline">
-            <span>فتح سيرفر ديسكورد</span>
-            <span>←</span>
-          </a>
+    <section id="services">
+      <h2>خدمات فردية</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>إضافة شخصية إضافية</h3>
+          <p class="muted">للاعبين المقبولين الراغبين في فتح سلوت إضافي بعد مراجعة الإدارة.</p>
+          <button class="btn" type="button" onclick="selectPackage('خدمة: إضافة شخصية إضافية')">إضافة للتقديم</button>
         </div>
-
-        <div class="ela-card rounded-2xl p-6 relative">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-lg ela-badge font-mono-num text-xs font-black">02</span>
-            <i class="fa-solid fa-file-pen text-xl text-sky-400"></i>
-          </div>
-          <h3 class="text-lg font-black text-white">قدّم طلبك</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">املأ استمارة الوايت ليست واكتب اسم شخصيتك وخلفيتها بوضوح.</p>
-        </div>
-
-        <div class="ela-card rounded-2xl p-6 relative">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-lg ela-badge font-mono-num text-xs font-black">03</span>
-            <i class="fa-solid fa-microphone text-xl text-sky-400"></i>
-          </div>
-          <h3 class="text-lg font-black text-white">اجتز المقابلة</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">مقابلة صوتية سريعة للتأكد من جاهزية الصوت وفهم قواعد التمثيل.</p>
-        </div>
-
-        <div class="ela-card rounded-2xl p-6 relative">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-lg ela-badge font-mono-num text-xs font-black">04</span>
-            <i class="fa-solid fa-play text-xl text-sky-400"></i>
-          </div>
-          <h3 class="text-lg font-black text-white">ابدأ قصتك</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">ادخل المدينة واختر مسارك الأمني أو المدني وابدأ اللعب في ELA.</p>
+        <div class="card">
+          <h3>مراجعة وتعديل قصة RP</h3>
+          <p class="muted">تنقيح خلفية الشخصية وتفاصيلها لتتوافق مع قوانين السيرفر.</p>
+          <button class="btn" type="button" onclick="selectPackage('خدمة: مراجعة وتعديل قصة RP')">إضافة للتقديم</button>
         </div>
       </div>
     </section>
 
-    <!-- 4 RP PATHS -->
-    <section id="paths" class="mt-16 lg:mt-24">
-      <div class="mb-7">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">المسارات</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">اختر مسارك داخل الألفي</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <article class="ela-card rounded-2xl p-6 flex flex-col justify-between">
+    <section id="apply">
+      <h2>نموذج التقديم</h2>
+      <form class="card" id="whitelistForm">
+        <div class="form-grid">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">ELA POLICE</span>
-              <i class="fa-solid fa-shield-halved text-xl text-sky-400"></i>
-            </div>
-            <h3 class="text-lg font-black text-white">شرطة الألفي ELA Police</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">حماية القانون، مطاردات منظمة، ومداهمات وتنسيق أمني داخل المدينة.</p>
+            <label for="discordTag">يوزر الديسكورد</label>
+            <input id="discordTag" type="text" required placeholder="مثال: username" />
           </div>
-          <button type="button" onclick="openWhitelistModal('شرطة الألفي ELA Police')" class="mt-6 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
-            ابدأ هذا المسار ←
-          </button>
-        </article>
-
-        <article class="ela-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">ELA GANGS</span>
-              <i class="fa-solid fa-user-ninja text-xl text-sky-400"></i>
-            </div>
-            <h3 class="text-lg font-black text-white">عصابات الألفي ELA Gangs</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">تنظيمات وتنافس تكتيكي وسيناريوهات تقودها قراراتك ومساراتك الحرة.</p>
+            <label for="age">العمر</label>
+            <input id="age" type="number" min="16" max="80" required placeholder="16+" />
           </div>
-          <button type="button" onclick="openWhitelistModal('عصابات الألفي ELA Gangs')" class="mt-6 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
-            ابدأ هذا المسار ←
-          </button>
-        </article>
-
-        <article class="ela-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">ELA CIVILIANS</span>
-              <i class="fa-solid fa-briefcase text-xl text-sky-400"></i>
-            </div>
-            <h3 class="text-lg font-black text-white">مواطنو الألفي ELA Civilians</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">أنشطة وشركات ومؤسسات واستثمار يمنح كل لاعب مساحة للنمو والثروة.</p>
+            <label for="charName">اسم الشخصية (IC)</label>
+            <input id="charName" type="text" required placeholder="الاسم الثلاثي للشخصية" />
           </div>
-          <button type="button" onclick="openWhitelistModal('مواطنو الألفي ELA Civilians')" class="mt-6 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
-            ابدأ هذا المسار ←
-          </button>
-        </article>
-
-        <article class="ela-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">ELA EMS</span>
-              <i class="fa-solid fa-kit-medical text-xl text-sky-400"></i>
-            </div>
-            <h3 class="text-lg font-black text-white">إسعاف الألفي ELA EMS</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">طواقم طبية وفرق استجابة سريعة وحضور ميداني مستمر في أصعب اللحظات.</p>
+            <label for="packageChoice">الباقة / الخدمة المختارة</label>
+            <select id="packageChoice">
+              <option value="الباقة الأساسية">الباقة الأساسية</option>
+              <option value="باقة المدينة">باقة المدينة</option>
+              <option value="باقة النخبة">باقة النخبة</option>
+              <option value="خدمة: إضافة شخصية إضافية">خدمة: إضافة شخصية إضافية</option>
+              <option value="خدمة: مراجعة وتعديل قصة RP">خدمة: مراجعة وتعديل قصة RP</option>
+            </select>
           </div>
-          <button type="button" onclick="openWhitelistModal('إسعاف الألفي ELA EMS')" class="mt-6 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">
-            ابدأ هذا المسار ←
-          </button>
-        </article>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section id="features" class="mt-16 lg:mt-24">
-      <div class="mb-7">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">المميزات</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">لماذا الألفي | ELA؟</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="ela-panel rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl ela-badge flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-gem"></i></div>
-          <div>
-            <h3 class="text-base font-black text-white">جودة عالية</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">سكربتات وأنظمة مضبوطة لأفضل أداء واستقرار داخل المدينة.</p>
+          <div class="full">
+            <label for="backstory">نبذة عن الشخصية وموقف رول بلاي</label>
+            <textarea id="backstory" required placeholder="اكتب خلفية مختصرة وكيف تتصرف في موقف توتر دون كسر القوانين..."></textarea>
           </div>
         </div>
-        <div class="ela-panel rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl ela-badge flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-bolt"></i></div>
-          <div>
-            <h3 class="text-base font-black text-white">تسليم فوري</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">تفعيل سريع للرتب والمزايا بعد الاعتماد أو إتمام الطلب.</p>
-          </div>
-        </div>
-        <div class="ela-panel rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl ela-badge flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-headset"></i></div>
-          <div>
-            <h3 class="text-base font-black text-white">دعم سريع</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">فريق متابعة وتذاكر جاهز لمساعدتك وحل أي استفسار.</p>
-          </div>
-        </div>
-        <div class="ela-panel rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl ela-badge flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-sliders"></i></div>
-          <div>
-            <h3 class="text-base font-black text-white">سهولة تحكم</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">إدارة واضحة للشخصيات والطلبات والواجهات داخل السيرفر.</p>
-          </div>
-        </div>
-        <div class="ela-panel rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl ela-badge flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-circle-check"></i></div>
-          <div>
-            <h3 class="text-base font-black text-white">جاهز للعب</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">كل العناصر مهيأة للدخول المباشر بمجرد اعتماد حسابك.</p>
-          </div>
-        </div>
-        <div class="ela-panel rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl ela-badge flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-lock"></i></div>
-          <div>
-            <h3 class="text-base font-black text-white">حماية مضمونة</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">حماية للبيانات والهويات ومنع للتلاعب لضمان عدالة اللعب.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- PACKAGES -->
-    <section id="packages" class="mt-16 lg:mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">الباقات</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">باقات الألفي | ELA</h2>
-        </div>
-        <span class="text-xs text-slate-400">التفعيل = المقابلة الفورية • أولوية الدخول شهرية (3 فئات)</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-        <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">01 • التفعيل (المقابلة الفورية)</span>
-              <span class="font-mono-num text-sm font-black text-sky-400">$15.00</span>
-            </div>
-            <h3 class="text-xl font-black text-white">التفعيل (المقابلة الفورية)</h3>
-            <p class="text-sm text-slate-400 mt-2">تفعيل سريع بعد اجتياز الشروط الأساسية مع حجز مقابلة صوتية ذات أولوية.</p>
-          </div>
-          <button type="button" onclick="openPackageModal('التفعيل (المقابلة الفورية)', '$15.00', false)" class="mt-6 w-full ela-btn py-2.5 rounded-xl text-sm font-black cursor-pointer">تأكيد الباقة</button>
+        <div class="nav-links" style="margin-top: 16px;">
+          <button class="btn btn-primary" type="submit">توليد ملخص التقديم</button>
+          <button class="btn" type="button" id="copyBtn">نسخ الملخص</button>
+          <a class="btn btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة في ديسكورد</a>
         </div>
 
-        <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">02 • أولوية الدخول (شهرية)</span>
-              <span class="font-mono-num text-sm font-black text-sky-400">$25.00</span>
-            </div>
-            <h3 class="text-xl font-black text-white">أولوية الدخول (3 فئات)</h3>
-            <p class="text-sm text-slate-400 mt-2">اشتراك شهري لدخول سريع في أوقات الذروة: فئة عادية، ذهبية، أو أسطورية.</p>
-          </div>
-          <button type="button" onclick="openPackageModal('أولوية الدخول', '$25.00', true)" class="mt-6 w-full ela-btn py-2.5 rounded-xl text-sm font-black cursor-pointer">اختيار الفئة وتأكيد</button>
-        </div>
-
-        <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">03 • إضافة شخصية</span>
-              <span class="font-mono-num text-sm font-black text-sky-400">$50.00</span>
-            </div>
-            <h3 class="text-xl font-black text-white">إضافة شخصية</h3>
-            <p class="text-sm text-slate-400 mt-2">إضافة خانة شخصية ثانية مستقلة بقصتها ومسارها الخاص.</p>
-          </div>
-          <button type="button" onclick="openPackageModal('إضافة شخصية', '$50.00', false)" class="mt-6 w-full ela-btn py-2.5 rounded-xl text-sm font-black cursor-pointer">تأكيد الباقة</button>
-        </div>
-      </div>
+        <div class="toast" id="toast"></div>
+        <div class="summary-box" id="summaryBox">سيظهر ملخص التقديم هنا بعد الضغط على "توليد ملخص التقديم".</div>
+      </form>
     </section>
   </main>
 
-  <!-- ==================== VIEW 2: RULES (+16) ==================== -->
-  <section id="view-rules" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-    <div class="ela-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <span class="px-3 py-1 rounded-full ela-badge text-xs font-black">ELA RULES • 16+</span>
-        <h1 class="text-3xl sm:text-4xl font-black text-white mt-3">قوانين سيرفر الألفي | ELA</h1>
-        <p class="text-slate-300 mt-2 text-sm sm:text-base leading-relaxed">
-          الالتزام بهذه القوانين شرط أساسي للبقاء في الوايت ليست والمحافظة على جودة التمثيل داخل المدينة.
-        </p>
-      </div>
-      <button type="button" onclick="showView('home')" class="ela-btn px-5 py-3 rounded-xl text-sm font-black inline-flex items-center gap-2 shrink-0 cursor-pointer">
-        <i class="fa-solid fa-arrow-right"></i>
-        <span>العودة للبوابة</span>
-      </button>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <article class="ela-panel rounded-2xl p-6 space-y-2.5">
-        <div class="text-sky-400 font-black text-sm">01 • العمر والالتزام</div>
-        <h2 class="text-lg font-black text-white">الحد الأدنى للعمر (16+ سنة)</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">يُشترط أن يكون عمر المتقدم 16 سنة أو أكثر، مع الالتزام بالاحترام المتبادل داخل اللعبة وديسكورد.</p>
-      </article>
-      <article class="ela-panel rounded-2xl p-6 space-y-2.5">
-        <div class="text-sky-400 font-black text-sm">02 • جودة التمثيل (RP)</div>
-        <h2 class="text-lg font-black text-white">الحفاظ على الشخصية والواقعية</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">يُمنع الخروج عن الشخصية (OOC) أثناء السيناريوهات، ويجب تقدير قيمة الحياة وتصرفات المسارات الأمنية والمدنية.</p>
-      </article>
-      <article class="ela-panel rounded-2xl p-6 space-y-2.5">
-        <div class="text-sky-400 font-black text-sm">03 • النزاهة والمنع</div>
-        <h2 class="text-lg font-black text-white">ممنوع الغش والاستغلال</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">يُمنع استخدام أي برامج خارجية أو استغلال الثغرات (Bugs) أو RDM / VDM أو Meta Gaming بأي شكل.</p>
-      </article>
-      <article class="ela-panel rounded-2xl p-6 space-y-2.5">
-        <div class="text-sky-400 font-black text-sm">04 • التذاكر والقرارات</div>
-        <h2 class="text-lg font-black text-white">الاعتراض والشكاوى</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">تُقدّم جميع الاعتراضات عبر التذاكر الرسمية مع إرفاق الأدلة المصورة، وقرارات الإدارة نهائية.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-sky-500/20 bg-black py-7">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="font-black text-white">الألفي | ELA</div>
-      <div class="flex items-center gap-4">
-        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-bold">ديسكورد السيرفر</a>
-        <span>•</span>
-        <button type="button" onclick="showView('rules')" class="text-sky-400 hover:underline font-bold cursor-pointer">القوانين (+16)</button>
-        <span>•</span>
-        <button type="button" onclick="showView('home')" class="hover:text-white cursor-pointer">الصفحة الرئيسية</button>
-      </div>
-      <div>غير تابع لـ Rockstar Games أو Cfx.re.</div>
+  <footer>
+    <div class="container">
+      الألفي | ELA — بوابة التقديم الرسمية •
+      <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">discord.gg/mZdebhzCD</a>
     </div>
   </footer>
 
-  <!-- ==================== WHITELIST MODAL ==================== -->
-  <div id="whitelistModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="ela-panel rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
-      <button type="button" onclick="closeWhitelistModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 flex items-center justify-center cursor-pointer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div id="wlFormView">
-        <span class="text-xs font-extrabold text-sky-400">ELA WHITELIST • 16+</span>
-        <h3 class="text-2xl font-black text-white mt-1">تقديم الوايت ليست — الألفي | ELA</h3>
-        <p class="text-xs text-slate-400 mt-1">الاسم الحقيقي مخصص للمراجعة الإدارية فقط ولا يُنشر للعامة.</p>
-
-        <form id="whitelistForm" onsubmit="submitWhitelist(event)" novalidate class="mt-5 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="realName" class="block text-xs font-bold text-slate-300 mb-1">الاسم الحقيقي (Real Name) *</label>
-              <input id="realName" type="text" required placeholder="مثال: كريم أحمد" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white" />
-            </div>
-            <div>
-              <label for="icName" class="block text-xs font-bold text-slate-300 mb-1">اسمك في اللعبة (IC Name) *</label>
-              <input id="icName" type="text" required placeholder="مثال: عمر الألفي" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="icAge" class="block text-xs font-bold text-slate-300 mb-1">عمر الشخصية داخل اللعبة (اختياري)</label>
-              <input id="icAge" type="number" min="18" max="90" placeholder="26" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white font-mono-num" />
-            </div>
-            <div>
-              <label for="nickname" class="block text-xs font-bold text-slate-300 mb-1">لقب / اسم شهرة (اختياري)</label>
-              <input id="nickname" type="text" placeholder="مثال: العقرب" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="discordTag" class="block text-xs font-bold text-slate-300 mb-1">Discord ID / Username *</label>
-              <input id="discordTag" type="text" required placeholder="username أو 123456789012345678" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white" />
-            </div>
-            <div>
-              <label for="steamHex" class="block text-xs font-bold text-slate-300 mb-1">Steam Hex *</label>
-              <input id="steamHex" type="text" dir="ltr" required placeholder="steam:1100001xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white font-mono-num" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label for="playerAge" class="block text-xs font-bold text-slate-300 mb-1">عمرك الحقيقي (الحد الأدنى 16) *</label>
-              <input id="playerAge" type="number" min="16" max="99" required placeholder="16" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white font-mono-num" />
-            </div>
-            <div>
-              <label for="rpPath" class="block text-xs font-bold text-slate-300 mb-1">المسار (RP Path)</label>
-              <select id="rpPath" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white">
-                <option value="شرطة الألفي ELA Police">شرطة الألفي ELA Police</option>
-                <option value="عصابات الألفي ELA Gangs">عصابات الألفي ELA Gangs</option>
-                <option value="مواطنو الألفي ELA Civilians">مواطنو الألفي ELA Civilians</option>
-                <option value="إسعاف الألفي ELA EMS">إسعاف الألفي ELA EMS</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="characterConcept" class="block text-xs font-bold text-slate-300 mb-1">خلفية الشخصية (Backstory) *</label>
-            <textarea id="characterConcept" rows="3" required placeholder="اكتب قصة وخلفية شخصيتك داخل الألفي..." class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 focus:border-sky-400 focus:outline-none text-sm text-white resize-none"></textarea>
-          </div>
-
-          <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
-            <input id="agreeRules" type="checkbox" class="mt-0.5 accent-sky-400" />
-            <span>أقر بأن عمري 16 سنة أو أكثر وأنني قرأت <button type="button" onclick="closeWhitelistModal();showView('rules');" class="text-sky-400 underline cursor-pointer">قوانين الألفي ELA</button> وأوافق عليها.</span>
-          </label>
-
-          <div id="validationMsg" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold bg-sky-500/15 border border-sky-400/50 text-sky-200"></div>
-
-          <button type="submit" class="w-full ela-btn py-3.5 rounded-xl font-black text-sm sm:text-base cursor-pointer">إنشاء ملخص الطلب</button>
-        </form>
-      </div>
-
-      <div id="wlSummaryView" class="hidden space-y-4">
-        <div class="text-sky-400 font-black text-lg flex items-center gap-2">
-          <i class="fa-solid fa-circle-check"></i>
-          <span>ملخص طلب الألفي | ELA جاهز</span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-300">انسخ الملخص وأرسله داخل تذكرة التقديم في سيرفر ديسكورد الرسمي.</p>
-        <textarea id="summaryOutput" readonly rows="10" class="w-full p-4 rounded-2xl bg-black border border-sky-500/30 text-xs text-sky-100 font-mono-num focus:outline-none"></textarea>
-        <div class="flex flex-wrap gap-3">
-          <button type="button" onclick="copySummaryOutput()" class="flex-1 ela-btn py-3 rounded-xl font-black text-sm cursor-pointer">نسخ الملخص</button>
-          <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-sm font-bold inline-flex items-center justify-center gap-2">
-            <i class="fa-brands fa-discord"></i>
-            <span>فتح ديسكورد</span>
-          </a>
-          <button type="button" onclick="backToForm()" class="px-5 py-3 rounded-xl bg-white/5 border border-sky-500/25 text-white text-sm font-bold cursor-pointer">تعديل</button>
-        </div>
-        <div id="copyStatus" class="hidden text-xs font-bold text-sky-400">تم نسخ الملخص إلى الحافظة.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== PACKAGE MODAL ==================== -->
-  <div id="packageModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="ela-panel rounded-3xl w-full max-w-md p-6 sm:p-7 relative shadow-2xl space-y-4">
-      <button type="button" onclick="closePackageModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 flex items-center justify-center cursor-pointer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <span class="text-xs font-extrabold text-sky-400">تأكيد الباقة — ELA</span>
-      <h3 id="pkgTitle" class="text-2xl font-black text-white">الباقة</h3>
-      <p id="pkgPrice" class="font-mono-num text-lg font-black text-sky-400">$0.00</p>
-
-      <div id="pkgTierBox" class="hidden space-y-1.5">
-        <label for="pkgTierSelect" class="block text-xs font-bold text-slate-300">اختر فئة أولوية الدخول (مدة شهر):</label>
-        <select id="pkgTierSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/35 focus:border-sky-400 focus:outline-none text-sm text-white">
-          <option value="عادية (شهر)">فئة عادية — شهر</option>
-          <option value="ذهبية (شهر)">فئة ذهبية — شهر</option>
-          <option value="أسطورية (شهر)">فئة أسطورية — شهر</option>
-        </select>
-      </div>
-
-      <p id="pkgNote" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-        تم تسجيل معاينة الباقة لسيرفر <strong>الألفي | ELA</strong>. يمكنك إرفاق اسم الباقة داخل تذكرة التقديم في ديسكورد.
-      </p>
-      <div id="pkgConfirmedMsg" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold bg-sky-500/20 border border-sky-400/50 text-sky-200"></div>
-      <div class="flex flex-wrap gap-3 pt-1">
-        <button type="button" onclick="confirmPackageSelection()" class="flex-1 ela-btn py-2.5 rounded-xl text-sm font-black cursor-pointer">تأكيد الطلب</button>
-        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-sm font-bold inline-flex items-center justify-center gap-1.5">
-          <i class="fa-brands fa-discord"></i>
-          <span>ديسكورد</span>
-        </a>
-        <button type="button" onclick="closePackageModal()" class="px-4 py-2.5 rounded-xl bg-white/5 border border-sky-500/25 text-slate-200 text-sm font-bold cursor-pointer">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Discord invite link for ELA server
-    const DISCORD_INVITE_URL = 'https://discord.gg/YOUR_INVITE_CODE';
-    document.querySelectorAll('[data-discord-link]').forEach((link) => {
-      link.href = DISCORD_INVITE_URL;
-    });
+    const DISCORD_INVITE_URL = 'https://discord.gg/mZdebhzCD';
+    const LAUNCH_DATE = new Date('2026-12-31T00:00:00').getTime();
 
-    // View switcher (Home <-> Rules)
-    function showView(view) {
-      const homeEl = document.getElementById('view-home');
-      const rulesEl = document.getElementById('view-rules');
-      const mobileBtn = document.getElementById('mobileRulesBtn');
-      const isRules = view === 'rules';
-      homeEl.classList.toggle('hidden', isRules);
-      rulesEl.classList.toggle('hidden', !isRules);
-      if (mobileBtn) mobileBtn.textContent = isRules ? 'البوابة' : 'القوانين';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function updateCountdown() {
+      const diff = Math.max(0, LAUNCH_DATE - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
     }
-    function toggleRulesView() {
-      const isRulesOpen = !document.getElementById('view-rules').classList.contains('hidden');
-      showView(isRulesOpen ? 'home' : 'rules');
-    }
-    function goSection(id) {
-      showView('home');
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function selectPackage(name) {
+      const select = document.getElementById('packageChoice');
+      select.value = name;
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('toast').textContent = `تم اختيار: ${name}`;
     }
 
-    // Countdown to Dec 31, 2026
-    const targetLaunch = new Date('2026-12-31T00:00:00').getTime();
-    function tickCountdown() {
-      const diff = Math.max(0, targetLaunch - Date.now());
-      const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-      const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-      const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-      const el = document.getElementById('launchCountdown');
-      if (el) el.textContent = `${d}d : ${h}h : ${m}m : ${s}s`;
-    }
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
+    const form = document.getElementById('whitelistForm');
+    const summaryBox = document.getElementById('summaryBox');
+    const toast = document.getElementById('toast');
 
-    // Whitelist Modal
-    const wlModal = document.getElementById('whitelistModal');
-    function openWhitelistModal(presetPath) {
-      if (presetPath) document.getElementById('rpPath').value = presetPath;
-      document.getElementById('validationMsg').classList.add('hidden');
-      document.getElementById('wlFormView').classList.remove('hidden');
-      document.getElementById('wlSummaryView').classList.add('hidden');
-      document.getElementById('copyStatus').classList.add('hidden');
-      wlModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeWhitelistModal() {
-      wlModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-    function backToForm() {
-      document.getElementById('wlSummaryView').classList.add('hidden');
-      document.getElementById('wlFormView').classList.remove('hidden');
-    }
-
-    function submitWhitelist(e) {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const errEl = document.getElementById('validationMsg');
-      errEl.classList.add('hidden');
+      const discordTag = document.getElementById('discordTag').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const charName = document.getElementById('charName').value.trim();
+      const packageChoice = document.getElementById('packageChoice').value;
+      const backstory = document.getElementById('backstory').value.trim();
 
-      const realName = document.getElementById('realName').value.trim();
-      const icName = document.getElementById('icName').value.trim();
-      const icAge = document.getElementById('icAge').value.trim();
-      const nickname = document.getElementById('nickname').value.trim();
-      const discord = document.getElementById('discordTag').value.trim();
-      const hex = document.getElementById('steamHex').value.trim();
-      const age = Number(document.getElementById('playerAge').value);
-      const path = document.getElementById('rpPath').value;
-      const backstory = document.getElementById('characterConcept').value.trim();
-      const agreed = document.getElementById('agreeRules').checked;
-
-      if (realName.length < 2 || icName.length < 2 || discord.length < 2 || hex.length < 5 || backstory.length < 10) {
-        errEl.textContent = 'يرجى تعبئة الاسم الحقيقي، اسم الشخصية في اللعبة، Discord ID، Steam Hex، وخلفية الشخصية.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (!age || age < 16) {
-        errEl.textContent = 'الحد الأدنى للقبول في سيرفر الألفي ELA هو 16 سنة.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (!agreed) {
-        errEl.textContent = 'يرجى الموافقة على القوانين وتأكيد العمر قبل إنشاء الملخص.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const summary = [
-        'الألفي | ELA — WHITELIST APPLICATION (16+)',
-        `Real Name: ${realName}`,
-        `IC Name: ${icName}`,
-        `IC Age: ${icAge || 'غير محدد'}`,
-        `Nickname: ${nickname || 'لا يوجد'}`,
-        `Discord ID: ${discord}`,
-        `Steam Hex: ${hex}`,
-        `Age: ${age}`,
-        `Path: ${path}`,
-        `Backstory: ${backstory}`
+      const text = [
+        '📋 تقديم وايت ليست — الألفي | ELA',
+        `• الديسكورد: ${discordTag}`,
+        `• العمر: ${age}`,
+        `• اسم الشخصية: ${charName}`,
+        `• الباقة / الخدمة: ${packageChoice}`,
+        `• النبذة: ${backstory}`,
+        `• رابط السيرفر: ${DISCORD_INVITE_URL}`
       ].join('\n');
 
-      document.getElementById('summaryOutput').value = summary;
-      document.getElementById('wlFormView').classList.add('hidden');
-      document.getElementById('wlSummaryView').classList.remove('hidden');
-    }
+      summaryBox.textContent = text;
+      toast.textContent = 'تم توليد الملخص — انسخه وأرسله في تذكرة الديسكورد.';
+    });
 
-    function copySummaryOutput() {
-      const el = document.getElementById('summaryOutput');
-      el.select();
-      el.setSelectionRange(0, el.value.length);
+    document.getElementById('copyBtn').addEventListener('click', async () => {
       try {
-        document.execCommand('copy');
-        document.getElementById('copyStatus').classList.remove('hidden');
-      } catch (err) {
-        document.getElementById('copyStatus').textContent = 'حدد النص وانسخه يدوياً.';
-        document.getElementById('copyStatus').classList.remove('hidden');
+        await navigator.clipboard.writeText(summaryBox.textContent);
+        toast.textContent = 'تم نسخ الملخص إلى الحافظة.';
+      } catch {
+        toast.textContent = 'انسخ النص يدويًا من المربع بالأعلى.';
       }
-    }
-
-    // Package Modal
-    const pkgModal = document.getElementById('packageModal');
-    let currentPkgName = '';
-    let currentPkgPrice = '';
-    let currentPkgHasTiers = false;
-
-    function openPackageModal(name, price, hasTiers = false) {
-      currentPkgName = name;
-      currentPkgPrice = price;
-      currentPkgHasTiers = hasTiers;
-
-      document.getElementById('pkgTitle').textContent = name;
-      document.getElementById('pkgPrice').textContent = price;
-      document.getElementById('pkgTierBox').classList.toggle('hidden', !hasTiers);
-      document.getElementById('pkgConfirmedMsg').classList.add('hidden');
-      pkgModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-    function closePackageModal() {
-      pkgModal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-    function confirmPackageSelection() {
-      const msgEl = document.getElementById('pkgConfirmedMsg');
-      if (currentPkgHasTiers) {
-        const tier = document.getElementById('pkgTierSelect').value;
-        msgEl.textContent = `تم تأكيد ${currentPkgName} — ${tier} (${currentPkgPrice}) محلياً. أرفقها في تذكرة ديسكورد.`;
-      } else {
-        msgEl.textContent = `تم تأكيد ${currentPkgName} (${currentPkgPrice}) محلياً. أرفقها في تذكرة ديسكورد.`;
-      }
-      msgEl.classList.remove('hidden');
-    }
-
-    wlModal.addEventListener('click', (e) => { if (e.target === wlModal) closeWhitelistModal(); });
-    pkgModal.addEventListener('click', (e) => { if (e.target === pkgModal) closePackageModal(); });
+    });
   </script>
 </body>
 </html>
