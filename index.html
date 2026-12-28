@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
-  <title>قوانين سيرفر الألفي الرسمية | ELA RP Rules</title>
-  <meta name="description" content="البوابة الرسمية لقوانين وتقديم سيرفر الألفي (ELA RP) على FiveM." />
+  <title>قوانين واستور سيرفر الألفي | ELA RP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -34,7 +33,7 @@
     header {
       position: sticky; top: 0; z-index: 50;
       padding: 14px 0;
-      background: rgba(4, 4, 6, 0.78);
+      background: rgba(4, 4, 6, 0.82);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
@@ -50,31 +49,30 @@
     .nav-pill a {
       padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #d4d4d8;
     }
-    .nav-pill a.active, .nav-pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .nav-pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
     .btn-discord {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-      background: rgba(255, 187, 88, 0.12); border: 1px solid rgba(255, 187, 88, 0.45);
+      background: rgba(255, 187, 88, 0.14); border: 1px solid rgba(255, 187, 88, 0.45);
       color: var(--accent); font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
     .hero {
-      position: relative; min-height: 290px; overflow: hidden; margin-bottom: 26px;
+      min-height: 250px; display: flex; align-items: flex-end; padding: 34px 0 26px;
       background:
-        radial-gradient(circle at 20% 25%, rgba(255, 187, 88, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(88, 101, 242, 0.18), transparent 45%),
+        radial-gradient(circle at 20% 25%, rgba(255, 187, 88, 0.2), transparent 45%),
         linear-gradient(180deg, #0c1018 0%, #040406 100%);
       border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-end; padding-top: 28px;
+      margin-bottom: 24px;
     }
-    .hero-content { width: 100%; padding-bottom: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
-    .hero h1 { margin: 6px 0; font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 900; }
-    .hero p { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 640px; }
+    .hero-content { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
+    .hero h1 { margin: 6px 0; font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 900; }
+    .tag { font-size: 11px; font-family: monospace; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
     .countdown { display: flex; gap: 8px; }
     .cd-box {
-      background: rgba(10, 12, 18, 0.9); border: 1px solid rgba(255, 187, 88, 0.35);
+      background: var(--card); border: 1px solid rgba(255, 187, 88, 0.35);
       border-radius: 12px; padding: 10px 12px; min-width: 68px; text-align: center;
     }
-    .cd-box strong { display: block; color: var(--accent); font-size: 1.2rem; font-family: monospace; }
+    .cd-box strong { display: block; color: var(--accent); font-size: 1.15rem; font-family: monospace; }
     .cd-box span { font-size: 11px; color: var(--muted); }
 
     .tabs-wrap { display: flex; justify-content: center; overflow-x: auto; padding: 6px 0 14px; }
@@ -88,15 +86,7 @@
     }
     .tab-btn.active { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
 
-    .banner {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      margin-bottom: 18px;
-    }
-    .tag { font-size: 11px; font-family: monospace; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-    .pill-stat { padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); font-size: 12px; font-family: monospace; }
-
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .search {
       flex: 1; min-width: 240px; max-width: 440px;
       background: var(--card); border: 1px solid rgba(255,255,255,0.12); color: #fff;
@@ -106,13 +96,12 @@
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e5e5e5;
       border-radius: 12px; padding: 9px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .action-btn:hover { background: rgba(255,255,255,0.12); }
 
-    .rules-list { display: flex; flex-direction: column; gap: 12px; }
+    .rules-list { display: flex; flex-direction: column; gap: 10px; }
     .acc { background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .acc.open { background: var(--card); border-color: rgba(255, 187, 88, 0.35); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65); }
+    .acc.open { background: var(--card); border-color: rgba(255, 187, 88, 0.35); }
     .acc-head {
-      width: 100%; background: transparent; border: 0; color: #fff; padding: 18px 20px;
+      width: 100%; background: transparent; border: 0; color: #fff; padding: 16px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       cursor: pointer; text-align: right; font-family: inherit;
     }
@@ -124,15 +113,24 @@
     .acc.open .num { background: var(--accent); color: #000; }
     .acc-title h3 { margin: 0; font-size: 15px; font-weight: 800; }
     .acc.open .acc-title h3 { color: var(--accent); }
-    .acc-meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-family: monospace; }
-    .acc-body { display: none; padding: 0 22px 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .acc-body { display: none; padding: 0 22px 18px; border-top: 1px solid rgba(255,255,255,0.06); }
     .acc.open .acc-body { display: block; padding-top: 14px; }
     .clause { font-size: 13.5px; color: #d4d4d8; line-height: 1.8; margin: 0; }
 
     .section-box {
-      margin-top: 38px; background: var(--card); border: 1px solid var(--border);
+      margin-top: 34px; background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 24px;
     }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    .store-card {
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .store-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .store-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .price { color: var(--accent); font-weight: 900; font-size: 14px; }
+
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 12.5px; font-weight: 700; color: #d4d4d8; margin-bottom: 6px; }
@@ -140,7 +138,7 @@
       width: 100%; background: #05060a; border: 1px solid rgba(255,255,255,0.12);
       color: #fff; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px;
     }
-    textarea { min-height: 95px; resize: vertical; }
+    textarea { min-height: 90px; resize: vertical; }
     .summary {
       margin-top: 12px; background: #05060a; border: 1px solid rgba(255, 187, 88, 0.3);
       border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 13px; color: #e5e7eb;
@@ -148,16 +146,12 @@
     .toast { color: #4ade80; font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 20px; }
 
     footer {
-      margin-top: 64px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 32px 32px 0 0; padding: 48px 24px 28px; color: #8e8e93;
+      margin-top: 60px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 32px 32px 0 0; padding: 40px 24px 28px; color: #8e8e93; text-align: center;
     }
-    .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; }
-    .foot-grid h4 { margin: 0 0 12px; color: #fff; font-size: 15px; }
-    .foot-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-    .foot-bottom { text-align: center; margin-top: 32px; font-size: 13px; color: #71717a; }
 
-    @media (max-width: 720px) {
-      .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -166,24 +160,22 @@
     <div class="header-inner">
       <nav class="nav-pill">
         <a href="#top">الرئيسية</a>
-        <a href="#rules-section" class="active">القوانين</a>
+        <a href="#rules-section">القوانين</a>
+        <a href="#store-section">الاستور</a>
         <a href="#apply-section">التقديم</a>
-        <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد</a>
       </nav>
-      <a class="btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">
-        <span>انضم لديسكورد الألفي</span>
-      </a>
+      <a class="btn-discord" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد الألفي</a>
     </div>
   </header>
 
   <section class="hero" id="top">
     <div class="container hero-content">
       <div>
-        <span class="tag">ELA RP • OFFICIAL SERVER RULES</span>
-        <h1>قوانين سيرفر الألفي الرسمية</h1>
-        <p>دخولك إلى مدينة الألفي يُعد إقراراً رسمياً بالاطلاع على القوانين والالتزام بها. الجهل بالقانون لا يعفيك من العقوبة.</p>
+        <span class="tag">ELA RP • OFFICIAL PORTAL</span>
+        <h1>الألفي | ELA — القوانين والاستور</h1>
+        <p style="margin:0; color:#cbd5e1; font-size:14px;">كل بند يحتوي على قانون واحد فقط، مع قسم الاستور والباقات والتقديم.</p>
       </div>
-      <div class="countdown" aria-label="العد التنازلي للإطلاق">
+      <div class="countdown">
         <div class="cd-box"><strong id="cd-d">00</strong><span>يوم</span></div>
         <div class="cd-box"><strong id="cd-h">00</strong><span>ساعة</span></div>
         <div class="cd-box"><strong id="cd-m">00</strong><span>دقيقة</span></div>
@@ -192,43 +184,93 @@
     </div>
   </section>
 
-  <main class="container" id="rules-section">
-    <div class="tabs-wrap">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-cat="general">القوانين العامة</button>
-        <button class="tab-btn" data-cat="police">قوانين الشرطة</button>
-        <button class="tab-btn" data-cat="ems">قوانين المستشفى والإسعاف</button>
-        <button class="tab-btn" data-cat="gangs">قوانين العصابات الرسمية</button>
-      </div>
-    </div>
-
-    <div class="banner">
-      <div>
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
-          <span class="tag">OFFICIAL SERVER RULES</span>
-          <span style="color:#71717a;">•</span>
-          <span id="sectionsCount" style="font-size:12px; color:#a3a3a3;">19 أقسام رئيسية</span>
+  <main class="container">
+    <section id="rules-section">
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-cat="general">القوانين العامة</button>
+          <button class="tab-btn" data-cat="police">قوانين الشرطة</button>
+          <button class="tab-btn" data-cat="ems">قوانين المستشفى والإسعاف</button>
+          <button class="tab-btn" data-cat="gangs">قوانين العصابات الرسمية</button>
         </div>
-        <p style="margin:0; font-size:13px; color:#d4d4d8;">دخولك إلى مدينة الألفي يُعد إقراراً رسمياً بالاطلاع على هذه القوانين كاملة والموافقة عليها والالتزام بها دون أي استثناء.</p>
       </div>
-      <span class="pill-stat" id="clausesCount">211 بند قانوني</span>
-    </div>
 
-    <div class="toolbar">
-      <input id="searchInput" class="search" type="search" placeholder="ابحث في قوانين هذا القسم (مثال: NLR, RDM, التذاكر)..." />
-      <div style="display:flex; gap:8px;">
-        <button class="action-btn" id="openAllBtn" type="button">فتح الكل</button>
-        <button class="action-btn" id="closeAllBtn" type="button">إغلاق الكل</button>
+      <div class="toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="ابحث في القوانين..." />
+        <div style="display:flex; gap:8px;">
+          <button class="action-btn" id="openAllBtn" type="button">فتح الكل</button>
+          <button class="action-btn" id="closeAllBtn" type="button">إغلاق الكل</button>
+        </div>
       </div>
-    </div>
 
-    <div class="rules-list" id="rulesList"></div>
+      <div class="rules-list" id="rulesList"></div>
+    </section>
+
+    <section class="section-box" id="store-section">
+      <span class="tag">ELA STORE</span>
+      <h2 style="margin:6px 0 4px;">الاستور والباقات</h2>
+      <p style="margin:0; font-size:13px; color:#a3a3a3;">اختر الباقة أو الخدمة الفردية ليتم إضافتها تلقائياً في نموذج التقديم.</p>
+
+      <div class="grid-3">
+        <div class="store-card">
+          <div>
+            <h3>الباقة الأساسية</h3>
+            <p>تفعيل الوايت ليست للشخصية الرئيسية ومراجعة قياسية.</p>
+          </div>
+          <div>
+            <div class="price">باقة 1</div>
+            <button class="action-btn" type="button" onclick="pickItem('الباقة الأساسية')">اختيار الباقة</button>
+          </div>
+        </div>
+        <div class="store-card">
+          <div>
+            <h3>باقة المدينة</h3>
+            <p>أولوية مراجعة أسرع ودعم إعداد الشخصية.</p>
+          </div>
+          <div>
+            <div class="price">باقة 2</div>
+            <button class="action-btn" type="button" onclick="pickItem('باقة المدينة')">اختيار الباقة</button>
+          </div>
+        </div>
+        <div class="store-card">
+          <div>
+            <h3>باقة النخبة</h3>
+            <p>أولوية قصوى ومراجعة قصة مفصلة وشارة دعم.</p>
+          </div>
+          <div>
+            <div class="price">باقة 3</div>
+            <button class="action-btn" type="button" onclick="pickItem('باقة النخبة')">اختيار الباقة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="store-card">
+          <div>
+            <h3>إضافة شخصية إضافية</h3>
+            <p>فتح سلوت إضافي بعد مراجعة الإدارة.</p>
+          </div>
+          <div>
+            <div class="price">خدمة فردية</div>
+            <button class="action-btn" type="button" onclick="pickItem('خدمة: إضافة شخصية إضافية')">إضافة للتقديم</button>
+          </div>
+        </div>
+        <div class="store-card">
+          <div>
+            <h3>مراجعة وتعديل قصة RP</h3>
+            <p>تنقيح خلفية الشخصية لتتوافق مع قوانين السيرفر.</p>
+          </div>
+          <div>
+            <div class="price">خدمة فردية</div>
+            <button class="action-btn" type="button" onclick="pickItem('خدمة: مراجعة وتعديل قصة RP')">إضافة للتقديم</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section-box" id="apply-section">
       <span class="tag">WHITELIST APPLICATION</span>
-      <h2 style="margin:6px 0 4px;">نموذج التقديم والوايت ليست</h2>
-      <p style="margin:0; font-size:13px; color:#a3a3a3;">املأ البيانات لتوليد ملخص التقديم ونسخه مباشرة داخل تذكرة الديسكورد.</p>
-
+      <h2 style="margin:6px 0 4px;">نموذج التقديم</h2>
       <form id="applyForm">
         <div class="form-grid">
           <div>
@@ -236,29 +278,35 @@
             <input id="discordUser" required placeholder="مثال: username" />
           </div>
           <div>
-            <label for="playerAge">العمر</label>
-            <input id="playerAge" type="number" min="16" max="80" required placeholder="16+" />
-          </div>
-          <div>
             <label for="charName">اسم الشخصية (IC)</label>
             <input id="charName" required placeholder="الاسم الثلاثي للشخصية" />
           </div>
           <div>
-            <label for="trackChoice">المسار / الباقة</label>
+            <label for="trackChoice">الباقة / الخدمة</label>
             <select id="trackChoice">
-              <option value="مدني / وايت ليست">مدني / وايت ليست</option>
-              <option value="الشرطة (LSPD)">الشرطة (LSPD)</option>
-              <option value="الإسعاف (EMS)">الإسعاف (EMS)</option>
-              <option value="عصابة / عمليات">عصابة / عمليات</option>
+              <option value="الباقة الأساسية">الباقة الأساسية</option>
+              <option value="باقة المدينة">باقة المدينة</option>
+              <option value="باقة النخبة">باقة النخبة</option>
+              <option value="خدمة: إضافة شخصية إضافية">خدمة: إضافة شخصية إضافية</option>
+              <option value="خدمة: مراجعة وتعديل قصة RP">خدمة: مراجعة وتعديل قصة RP</option>
+            </select>
+          </div>
+          <div>
+            <label for="roleChoice">المسار</label>
+            <select id="roleChoice">
+              <option value="مدني">مدني</option>
+              <option value="الشرطة">الشرطة</option>
+              <option value="الإسعاف">الإسعاف</option>
+              <option value="عصابة">عصابة</option>
             </select>
           </div>
           <div class="full">
-            <label for="story">نبذة عن الشخصية وموقف رول بلاي</label>
-            <textarea id="story" required placeholder="اكتب خلفية مختصرة وكيف تتصرف في موقف توتر..."></textarea>
+            <label for="story">نبذة عن الشخصية</label>
+            <textarea id="story" required placeholder="اكتب نبذة مختصرة عن شخصيتك..."></textarea>
           </div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-          <button class="btn-discord" type="submit">توليد ملخص التقديم</button>
+          <button class="btn-discord" type="submit">توليد الملخص</button>
           <button class="action-btn" type="button" id="copySummary">نسخ الملخص</button>
           <a class="action-btn" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة في ديسكورد</a>
         </div>
@@ -269,28 +317,7 @@
   </main>
 
   <footer>
-    <div class="foot-grid">
-      <div>
-        <h4>روابط الموقع</h4>
-        <ul>
-          <li><a href="#top">الرئيسية</a></li>
-          <li><a href="#rules-section">القوانين واللوائح</a></li>
-          <li><a href="#apply-section">تقديم الوايت ليست</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>الدعم والمجتمع</h4>
-        <ul>
-          <li><a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">سيرفر الديسكورد</a></li>
-          <li><a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">تذاكر الدعم الفني</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color:#F59E0B;">ELA RP — الألفي</h4>
-        <p style="margin:0; font-size:13px; line-height:1.7;">مجتمع عربي لتجربة حياة واقعية منظمة على FiveM بمعايير واضحة.</p>
-      </div>
-    </div>
-    <div class="foot-bottom">جميع الحقوق محفوظة © 2026 <strong style="color:#d4d4d8;">ELA RP — الألفي</strong></div>
+    ELA RP — الألفي • <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer" style="color:#FFBB58;">discord.gg/mZdebhzCD</a>
   </footer>
 
   <script>
@@ -299,65 +326,65 @@
 
     const RULES_DATA = {
       general: [
-        { num: "01", countLabel: "11 بند", rule: "أولاً: شروط الدخول إلى المدينة والهوية — الالتزام بالحد الأدنى للعمر المعتمد وتسمية الشخصية باللغة الإنجليزية دون ألقاب أو رموز." },
-        { num: "02", countLabel: "8 بند", rule: "ثانياً: الأجهزة والحسابات — يُمنع مشاركة الحسابات أو استخدام أدوات خارجية." },
-        { num: "03", countLabel: "7 بند", rule: "ثالثاً: نظام الشخصيات — الالتزام بقصة كل شخصية وعدم خلط معلومات الشخصيات." },
-        { num: "04", countLabel: "22 بند", rule: "رابعاً: الرول بلاي والسلوك العام — الالتزام بالواقعية في المواقف والتصرفات." },
-        { num: "05", countLabel: "8 بند", rule: "تحذير شديد – السلوك السام (Toxic Behavior) — ممنوع الإساءة أو العنصرية أو المضايقة." },
-        { num: "06", countLabel: "8 بند", rule: "قوانين الحياة الجديدة (NLR – New Life Rule) — عدم تذكر تفاصيل الاشتباك السابق أو العودة فوراً." },
-        { num: "07", countLabel: "12 بند", rule: "سادساً: قوانين سلوك اللاعب وآداب التعامل — احترام اللاعبين والإدارة والالتزام بقنوات الدعم." },
-        { num: "08", countLabel: "8 بند", rule: "بند مستقل 1: القتل العشوائي (RDM – Random Deathmatch) — ممنوع القتل دون تمهيد رول بلاي." },
-        { num: "09", countLabel: "6 بند", rule: "بند مستقل 2: الدهس المتعمد (VDM – Vehicle Deathmatch) — ممنوع الصدم المتعمد بالمركبات." },
-        { num: "10", countLabel: "4 بند", rule: "بند مستقل 3: الباور جيمنج (Power Gaming) — ممنوع إجبار الآخرين على سيناريوهات مستحيلة." },
-        { num: "11", countLabel: "3 بند", rule: "بند مستقل 4: الميتا جيمنج (Meta Gaming) — ممنوع استخدام معلومات من خارج اللعبة." },
-        { num: "12", countLabel: "6 بند", rule: "بند مستقل 5: الخروج أثناء القتال (Combat Logging) — ممنوع الخروج أثناء مطاردة أو اشتباك." },
-        { num: "13", countLabel: "7 بند", rule: "بند مستقل 6: تقدير الحياة (NVL – No Value of Life) — الحفاظ على حياة الشخصية تحت التهديد." },
-        { num: "14", countLabel: "8 بند", rule: "بند مستقل 7: الاستغلال والمخالفات التقنية — ممنوع استغلال الثغرات ويجب الإبلاغ عنها." },
-        { num: "15", countLabel: "8 بند", rule: "بند مستقل 8: الخوف الواقعي (Fear RP) — إظهار رد فعل واقعي يتناسب مع مستوى الخطر." },
-        { num: "16", countLabel: "4 بند", rule: "بند مستقل 9: كسر الرول بلاي (Fail RP) — تجنب أي تصرف يفسد جودة السيناريو." },
-        { num: "17", countLabel: "23 بند", rule: "بند مستقل 10: قوانين الخطف والرهائن — الالتزام بضوابط الخطف والتفاوض." },
-        { num: "18", countLabel: "51 بند", rule: "بند مستقل 11: التذاكر والتعويضات — تقديم الأدلة المطلوبة وعدم طلب تعويض غير موثق." },
-        { num: "19", countLabel: "7 بند", rule: "بند مستقل 12: جودة الصوت والمايك والتأثيرات الصوتية — وضوح الصوت وتجنب الضوضاء." }
+        { num: "01", title: "أولاً: شروط الدخول إلى المدينة والهوية", rule: "يُشترط الالتزام بالحد الأدنى للعمر المعتمد وتسمية الشخصية باللغة الإنجليزية دون ألقاب أو رموز." },
+        { num: "02", title: "ثانياً: الأجهزة والحسابات", rule: "يُمنع مشاركة الحسابات أو استخدام أي برامج أو أدوات خارجية." },
+        { num: "03", title: "ثالثاً: نظام الشخصيات", rule: "يُمنع خلط معلومات أو ممتلكات الشخصيات المتعددة لنفس اللاعب." },
+        { num: "04", title: "رابعاً: الرول بلاي والسلوك العام", rule: "الالتزام بالواقعية في المواقف والتصرفات وعدم كسر السيناريو." },
+        { num: "05", title: "تحذير شديد – السلوك السام (Toxic Behavior)", rule: "ممنوع الإساءة أو العنصرية أو المضايقة بأي شكل." },
+        { num: "06", title: "قوانين الحياة الجديدة (NLR – New Life Rule)", rule: "بعد الإغماء أو العلاج الكامل لا تتذكر تفاصيل الاشتباك السابق ولا تعود للمكان فوراً." },
+        { num: "07", title: "سادساً: قوانين سلوك اللاعب وآداب التعامل", rule: "التعامل باحترام مع اللاعبين والإدارة والالتزام بقنوات الدعم." },
+        { num: "08", title: "بند مستقل 1: القتل العشوائي (RDM)", rule: "ممنوع القتل أو إطلاق النار بدون تمهيد رول بلاي وسبب واضح." },
+        { num: "09", title: "بند مستقل 2: الدهس المتعمد (VDM)", rule: "ممنوع استخدام المركبات كسلاح أو صدم اللاعبين دون مبرر رول بلاي." },
+        { num: "10", title: "بند مستقل 3: الباور جيمنج (Power Gaming)", rule: "ممنوع إجبار الآخرين على سيناريوهات مستحيلة أو غير واقعية." },
+        { num: "11", title: "بند مستقل 4: الميتا جيمنج (Meta Gaming)", rule: "ممنوع استخدام معلومات من بثوث أو ديسكورد أو شات خارجي داخل اللعبة." },
+        { num: "12", title: "بند مستقل 5: الخروج أثناء القتال (Combat Logging)", rule: "ممنوع الخروج من اللعبة أثناء مطاردة أو اشتباك أو استجواب." },
+        { num: "13", title: "بند مستقل 6: تقدير الحياة (NVL)", rule: "الحفاظ على حياة الشخصية وعدم التهور تحت التهديد المباشر." },
+        { num: "14", title: "بند مستقل 7: الاستغلال والمخالفات التقنية", rule: "ممنوع استغلال الثغرات أو الأخطاء البرمجية ويجب الإبلاغ عنها." },
+        { num: "15", title: "بند مستقل 8: الخوف الواقعي (Fear RP)", rule: "إظهار رد فعل واقعي يتناسب مع مستوى الخطر والتهديد." },
+        { num: "16", title: "بند مستقل 9: كسر الرول بلاي (Fail RP)", rule: "تجنب أي تصرف غير منطقي يفسد جودة السيناريو." },
+        { num: "17", title: "بند مستقل 10: قوانين الخطف والرهائن", rule: "الالتزام بضوابط الخطف والتفاوض وعدم إيذاء الرهينة بلا مبرر." },
+        { num: "18", title: "بند مستقل 11: التذاكر والتعويضات", rule: "تقديم الأدلة المطلوبة في التذاكر وعدم طلب تعويض غير موثق." },
+        { num: "19", title: "بند مستقل 12: جودة الصوت والمايك والتأثيرات الصوتية", rule: "وضوح الصوت وتجنب الضوضاء أو الأصوات المزعجة داخل الروم الصوتي." }
       ],
       police: [
-        { num: "01", countLabel: "1 قانون", rule: "قانون صارم جداً: منع أدوار الفساد والتخفي إلا بموافقة إدارة عليا وسيناريو مكتوب." },
-        { num: "02", countLabel: "1 قانون", rule: "الواجبات العامة والسلوك العسكري للضابط في الميدان والمراكز." },
-        { num: "03", countLabel: "1 قانون", rule: "قوانين وبروتوكولات التفتيش الأمني وفق سبب قانوني واضح." },
-        { num: "04", countLabel: "1 قانون", rule: "قوانين وضوابط إطلاق النار والتدرج في القوة." },
-        { num: "05", countLabel: "1 قانون", rule: "بروتوكول التعامل مع المجرمين وحقوق الموقوف." },
-        { num: "06", countLabel: "1 قانون", rule: "قوانين النطح بالرأس في حال كان المجرم مبللاً (عضلة Alt)." },
-        { num: "07", countLabel: "1 قانون", rule: "قوانين وضوابط استخدام التيزر (الصاعق الكهربائي)." },
-        { num: "08", countLabel: "1 قانون", rule: "قوانين التعامل مع الاشتباكات وإطلاق النار." },
-        { num: "09", countLabel: "1 قانون", rule: "قوانين المطاردات الأمنية وعدد الوحدات." },
-        { num: "10", countLabel: "1 قانون", rule: "قوانين واستخدام الراديو والاتصال العسكري." },
-        { num: "11", countLabel: "1 قانون", rule: "إدارة الحالات ومسؤولية الميدان." },
-        { num: "12", countLabel: "1 قانون", rule: "مهام واختصاصات مركز العمليات (Dispatch)." },
-        { num: "13", countLabel: "1 قانون", rule: "بروتوكولات الاستيقاف (المروري، الجنائي، الإجباري)." },
-        { num: "14", countLabel: "1 قانون", rule: "شروط وضوابط الهروب الآمن." },
-        { num: "15", countLabel: "1 قانون", rule: "سلّم أولويات الاستجابة للبلاغات (Priority Levels)." },
-        { num: "16", countLabel: "1 قانون", rule: "قائمة ملحقات ومعدات الشرطة الرسمية." },
-        { num: "17", countLabel: "1 قانون", rule: "قوانين السرقات وتوزيع الأعداد بين الشرطة والمجرمين." },
-        { num: "18", countLabel: "1 قانون", rule: "قوانين مقاومة رجال الأمن والاشتباك مع الشرطة." }
+        { num: "01", title: "قانون صارم جداً: منع أدوار الفساد والتخفي", rule: "يُمنع الفساد أو التخفي إلا بموافقة إدارة عليا وسيناريو مكتوب." },
+        { num: "02", title: "الواجبات العامة والسلوك العسكري للضابط", rule: "الالتزام بالانضباط والاحترام في الميدان والمراكز." },
+        { num: "03", title: "قوانين وبروتوكولات التفتيش الأمني", rule: "يتم التفتيش وفق سبب قانوني وإجراء واضح." },
+        { num: "04", title: "قوانين وضوابط إطلاق النار", rule: "التدرج في القوة وعدم إطلاق النار إلا عند الخطر المبرر." },
+        { num: "05", title: "بروتوكول التعامل مع المجرمين وحقوق الموقوف", rule: "قراءة الحقوق وتوثيق التهم ومعاملة الموقوفين وفق النظام." },
+        { num: "06", title: "قوانين النطح بالرأس في حال كان المجرم مبللاً (عضلة Alt)", rule: "الالتزام بالضوابط المحددة للتفاعل وعدم استغلال الحالة." },
+        { num: "07", title: "قوانين وضوابط استخدام التيزر (الصاعق الكهربائي)", rule: "استخدام الصاعق للسيطرة عند اللزوم وتجنب إساءة الاستخدام." },
+        { num: "08", title: "قوانين التعامل مع الاشتباكات وإطلاق النار", rule: "تأمين المحيط والتنسيق بين الوحدات أثناء الاشتباك." },
+        { num: "09", title: "قوانين المطاردات الأمنية", rule: "الالتزام بعدد الوحدات المسموح وتجنب الصدم المتعمد." },
+        { num: "10", title: "قوانين واستخدام الراديو والاتصال العسكري", rule: "إبقاء الموجات منظمة ومختصرة للبلاغات الرسمية." },
+        { num: "11", title: "إدارة الحالات ومسؤولية الميدان", rule: "تحديد القائد الميداني وتوزيع المهام في كل بلاغ." },
+        { num: "12", title: "مهام واختصاصات مركز العمليات (Dispatch)", rule: "استقبال البلاغات وتوجيه الوحدات وتوثيق الحالة." },
+        { num: "13", title: "بروتوكولات الاستيقاف", rule: "تطبيق إجراءات الاستيقاف المروري أو الجنائي أو الإجباري حسب الحالة." },
+        { num: "14", title: "شروط وضوابط الهروب الآمن", rule: "الالتزام بقواعد المطاردة وإنهاء السيناريو بشكل منطقي." },
+        { num: "15", title: "سلّم أولويات الاستجابة للبلاغات", rule: "تقديم البلاغات الأعلى خطورة حسب تصنيف الأولويات." },
+        { num: "16", title: "قائمة ملحقات ومعدات الشرطة الرسمية", rule: "الالتزام بالعتاد المخصص للرتبة والمهمة." },
+        { num: "17", title: "قوانين السرقات وتوزيع الأعداد", rule: "الالتزام بالحدود العددية المعتمدة بين الشرطة والمجرمين." },
+        { num: "18", title: "قوانين مقاومة رجال الأمن والاشتباك مع الشرطة", rule: "مراعاة تبعات المقاومة والالتزام بقواعد الاشتباك." }
       ],
       ems: [
-        { num: "01", countLabel: "1 قانون", rule: "I. العمليات الميدانية والمركبات." },
-        { num: "02", countLabel: "1 قانون", rule: "II. بروتوكول التعامل مع المصابين." },
-        { num: "03", countLabel: "1 قانون", rule: "III. السلوك المهني واللوائح الإدارية." },
-        { num: "04", countLabel: "1 قانون", rule: "IV. قوانين الراديو والبلاغات." }
+        { num: "01", title: "I. العمليات الميدانية والمركبات", rule: "قيادة مركبات الإسعاف بمسؤولية والالتزام بمسارات الطوارئ." },
+        { num: "02", title: "II. بروتوكول التعامل مع المصابين", rule: "الفحص والإسعاف حسب الأولوية الطبية وتوثيق الحالة." },
+        { num: "03", title: "III. السلوك المهني واللوائح الإدارية", rule: "الحياد التام وعدم الانحياز لأي طرف أو عصابة." },
+        { num: "04", title: "IV. قوانين الراديو والبلاغات", rule: "تأكيد الاستلام والموقع بدقة وعدم تسريب مواقع المصابين." }
       ],
       gangs: [
-        { num: "01", countLabel: "1 قانون", rule: "أولاً: الهيكل الإداري للعصابة." },
-        { num: "02", countLabel: "1 قانون", rule: "ثانياً: نظام التعيين وإنشاء العصابات الجديدة." },
-        { num: "03", countLabel: "1 قانون", rule: "ثالثاً: قواعد العمليات الإجرامية ونظام الرهائن." },
-        { num: "04", countLabel: "1 قانون", rule: "رابعاً: الأراضي (Territories) ونظام الحروب." },
-        { num: "05", countLabel: "1 قانون", rule: "خامساً: الاقتصاد، المالية، والتحالفات." },
-        { num: "06", countLabel: "1 قانون", rule: "سادساً: العقوبات الداخلية ونظام العقوبات التدريجي." },
-        { num: "07", countLabel: "1 قانون", rule: "سابعاً: قوانين التواصل وبنود الحماية من الاستغلال." },
-        { num: "08", countLabel: "1 قانون", rule: "ثامناً: نظام الاشتباكات والفايتات الرسمية (Official War System)." },
-        { num: "09", countLabel: "1 قانون", rule: "تاسعاً: العدد الرسمي المعتمد، القوائم، وتوازن الأسلحة." },
-        { num: "10", countLabel: "1 قانون", rule: "عاشراً: منطقة القتال، محظورات الاشتباك، وقانون الحياة الجديدة (NLR)." },
-        { num: "11", countLabel: "1 قانون", rule: "حادي عشر: انتهاء الفايت، نظام التهدئة (Cooldown)، ومبدأ العدالة." },
-        { num: "12", countLabel: "1 قانون", rule: "ثاني عشر: اللائحة الجديدة للتعامل مع الدروبات." }
+        { num: "01", title: "أولاً: الهيكل الإداري للعصابة", rule: "تحديد القيادة والمسؤوليات والالتزام بالتسلسل الداخلي." },
+        { num: "02", title: "ثانياً: نظام التعيين وإنشاء العصابات الجديدة", rule: "الاعتماد الإداري واستيفاء الشروط المطلوبة." },
+        { num: "03", title: "ثالثاً: قواعد العمليات الإجرامية ونظام الرهائن", rule: "الالتزام بالحدود والتمهيد وعدم إيذاء الرهائن بلا سبب." },
+        { num: "04", title: "رابعاً: الأراضي (Territories) ونظام الحروب", rule: "احترام حدود المناطق وقواعد إعلان الحرب." },
+        { num: "05", title: "خامساً: الاقتصاد، المالية، والتحالفات", rule: "تنظيم الموارد والتحالفات وفق اللوائح المعتمدة." },
+        { num: "06", title: "سادساً: العقوبات الداخلية ونظام العقوبات التدريجي", rule: "تطبيق الجزاءات حسب جسامة المخالفة." },
+        { num: "07", title: "سابعاً: قوانين التواصل وبنود الحماية من الاستغلال", rule: "منع تسريب المعلومات أو استغلال الأعضاء الجدد." },
+        { num: "08", title: "ثامناً: نظام الاشتباكات والفايتات الرسمية", rule: "الالتزام بآلية المواجهات المعتمدة." },
+        { num: "09", title: "تاسعاً: العدد الرسمي المعتمد، القوائم، وتوازن الأسلحة", rule: "عدم تجاوز العدد المسموح أو العتاد المقرر." },
+        { num: "10", title: "عاشراً: منطقة القتال، محظورات الاشتباك، وNLR", rule: "الالتزام بنطاق المواجهة وعدم العودة بعد الإقصاء." },
+        { num: "11", title: "حادي عشر: انتهاء الفايت، التهدئة، ومبدأ العدالة", rule: "احترام فترة التهدئة بعد انتهاء الاشتباك." },
+        { num: "12", title: "ثاني عشر: اللائحة الجديدة للتعامل مع الدروبات", rule: "الالتزام بقواعد التنافس على الدروبات دون مخالفة." }
       ]
     };
 
@@ -365,20 +392,17 @@
     const listEl = document.getElementById("rulesList");
     const searchEl = document.getElementById("searchInput");
 
-    function render() {
+    function renderRules() {
       const q = searchEl.value.trim().toLowerCase();
-      const rows = RULES_DATA[activeCat].filter(r => !q || r.rule.toLowerCase().includes(q));
-      document.getElementById("sectionsCount").textContent = `${rows.length} أقسام رئيسية`;
-      document.getElementById("clausesCount").textContent = activeCat === "general" ? "211 بند قانوني" : `${rows.length} قانون`;
-
+      const rows = RULES_DATA[activeCat].filter(r => !q || r.title.toLowerCase().includes(q) || r.rule.toLowerCase().includes(q));
       listEl.innerHTML = rows.map((r, idx) => `
         <article class="acc ${idx === 0 && !q ? "open" : ""}">
           <button class="acc-head" type="button" onclick="this.parentElement.classList.toggle('open')">
             <div class="acc-title">
               <span class="num">${r.num}</span>
-              <h3>${r.rule.split(" — ")[0]}</h3>
+              <h3>${r.title}</h3>
             </div>
-            <div class="acc-meta"><span>${r.countLabel}</span><span>▾</span></div>
+            <span style="color:#a3a3a3; font-size:12px;">1 قانون ▾</span>
           </button>
           <div class="acc-body">
             <p class="clause">${r.rule}</p>
@@ -392,13 +416,19 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeCat = btn.dataset.cat;
-        render();
+        renderRules();
       });
     });
 
-    searchEl.addEventListener("input", render);
+    searchEl.addEventListener("input", renderRules);
     document.getElementById("openAllBtn").addEventListener("click", () => document.querySelectorAll(".acc").forEach(a => a.classList.add("open")));
     document.getElementById("closeAllBtn").addEventListener("click", () => document.querySelectorAll(".acc").forEach(a => a.classList.remove("open")));
+
+    function pickItem(name) {
+      document.getElementById("trackChoice").value = name;
+      document.getElementById("apply-section").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("toast").textContent = `تم اختيار: ${name}`;
+    }
 
     function tick() {
       const diff = Math.max(0, LAUNCH_TS - Date.now());
@@ -416,15 +446,15 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       summaryBox.textContent = [
-        "📋 تقديم وايت ليست — الألفي | ELA",
+        "📋 تقديم — الألفي | ELA",
         `• الديسكورد: ${document.getElementById("discordUser").value.trim()}`,
-        `• العمر: ${document.getElementById("playerAge").value.trim()}`,
         `• اسم الشخصية: ${document.getElementById("charName").value.trim()}`,
-        `• المسار: ${document.getElementById("trackChoice").value}`,
+        `• الباقة / الخدمة: ${document.getElementById("trackChoice").value}`,
+        `• المسار: ${document.getElementById("roleChoice").value}`,
         `• النبذة: ${document.getElementById("story").value.trim()}`,
         `• الديسكورد: ${DISCORD_URL}`
       ].join("\n");
-      toast.textContent = "تم توليد الملخص — انسخه وأرسله في تذكرة الديسكورد.";
+      toast.textContent = "تم توليد الملخص.";
     });
 
     document.getElementById("copySummary").addEventListener("click", async () => {
@@ -432,11 +462,11 @@
         await navigator.clipboard.writeText(summaryBox.textContent);
         toast.textContent = "تم نسخ الملخص.";
       } catch {
-        toast.textContent = "انسخ النص يدويًا من المربع.";
+        toast.textContent = "انسخ النص يدويًا.";
       }
     });
 
-    render();
+    renderRules();
   </script>
 </body>
 </html>
