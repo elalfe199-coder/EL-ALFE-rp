@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
   <title>قوانين سيرفر الألفي الرسمية | ELA RP Rules</title>
-  <meta name="description" content="تعرف على القوانين واللوائح الرسمية لسيرفر الألفي (ELA RP) للحياة الواقعية لضمان بيئة لعب عادلة ومنظمة." />
+  <meta name="description" content="البوابة الرسمية لقوانين وتقديم سيرفر الألفي (ELA RP) على FiveM." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #040406;
@@ -34,7 +34,7 @@
     header {
       position: sticky; top: 0; z-index: 50;
       padding: 14px 0;
-      background: rgba(4, 4, 6, 0.72);
+      background: rgba(4, 4, 6, 0.78);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
@@ -44,16 +44,13 @@
     }
     .nav-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 4px;
-      border-radius: 999px; background: rgba(0, 0, 0, 0.7); border: 1px solid var(--border);
+      border-radius: 999px; background: rgba(0, 0, 0, 0.72); border: 1px solid var(--border);
       flex-wrap: wrap;
     }
     .nav-pill a {
       padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #d4d4d8;
-      transition: 0.2s ease;
     }
-    .nav-pill a.active, .nav-pill a:hover {
-      background: rgba(255, 255, 255, 0.14); color: #fff;
-    }
+    .nav-pill a.active, .nav-pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
     .btn-discord {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
       background: rgba(255, 187, 88, 0.12); border: 1px solid rgba(255, 187, 88, 0.45);
@@ -61,15 +58,15 @@
     }
 
     .hero {
-      position: relative; height: 320px; overflow: hidden; margin-bottom: 28px;
+      position: relative; min-height: 290px; overflow: hidden; margin-bottom: 26px;
       background:
         radial-gradient(circle at 20% 25%, rgba(255, 187, 88, 0.22), transparent 45%),
         radial-gradient(circle at 80% 15%, rgba(88, 101, 242, 0.18), transparent 45%),
         linear-gradient(180deg, #0c1018 0%, #040406 100%);
       border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-end;
+      display: flex; align-items: flex-end; padding-top: 28px;
     }
-    .hero-content { width: 100%; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
+    .hero-content { width: 100%; padding-bottom: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
     .hero h1 { margin: 6px 0; font-size: clamp(1.6rem, 3.6vw, 2.5rem); font-weight: 900; }
     .hero p { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 640px; }
     .countdown { display: flex; gap: 8px; }
@@ -89,9 +86,7 @@
       border: 0; background: transparent; color: #d4d4d8; padding: 9px 18px; border-radius: 999px;
       font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .tab-btn.active {
-      background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22);
-    }
+    .tab-btn.active { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
 
     .banner {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -114,13 +109,8 @@
     .action-btn:hover { background: rgba(255,255,255,0.12); }
 
     .rules-list { display: flex; flex-direction: column; gap: 12px; }
-    .acc {
-      background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-    }
-    .acc.open {
-      background: var(--card); border-color: rgba(255, 187, 88, 0.35);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
-    }
+    .acc { background: var(--card-soft); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .acc.open { background: var(--card); border-color: rgba(255, 187, 88, 0.35); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65); }
     .acc-head {
       width: 100%; background: transparent; border: 0; color: #fff; padding: 18px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -168,7 +158,6 @@
 
     @media (max-width: 720px) {
       .form-grid { grid-template-columns: 1fr; }
-      .hero { height: auto; padding-top: 24px; }
     }
   </style>
 </head>
@@ -218,11 +207,11 @@
         <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
           <span class="tag">OFFICIAL SERVER RULES</span>
           <span style="color:#71717a;">•</span>
-          <span id="sectionsCount" style="font-size:12px; color:#a3a3a3;">19 بند</span>
+          <span id="sectionsCount" style="font-size:12px; color:#a3a3a3;">19 أقسام رئيسية</span>
         </div>
         <p style="margin:0; font-size:13px; color:#d4d4d8;">دخولك إلى مدينة الألفي يُعد إقراراً رسمياً بالاطلاع على هذه القوانين كاملة والموافقة عليها والالتزام بها دون أي استثناء.</p>
       </div>
-      <span class="pill-stat" id="clausesCount">19 قانون</span>
+      <span class="pill-stat" id="clausesCount">211 بند قانوني</span>
     </div>
 
     <div class="toolbar">
@@ -310,65 +299,65 @@
 
     const RULES_DATA = {
       general: [
-        { num: "01", title: "أولاً: شروط الدخول إلى المدينة والهوية", rule: "الالتزام بالحد الأدنى للعمر المعتمد، وتسمية الشخصية باللغة الإنجليزية (اسم أول وأخير فقط) دون رموز أو ألقاب أو محاكاة لشخصيات معروفة." },
-        { num: "02", title: "ثانياً: الأجهزة والحسابات", rule: "يُمنع مشاركة الحسابات أو استخدام أي برامج أو أدوات خارجية داخل السيرفر." },
-        { num: "03", title: "ثالثاً: نظام الشخصيات", rule: "الالتزام بقصة كل شخصية على حدة وعدم خلط معلومات أو ممتلكات الشخصيات المتعددة." },
-        { num: "04", title: "رابعاً: الرول بلاي والسلوك العام", rule: "الالتزام بالواقعية في المواقف والتصرفات وعدم كسر السيناريو." },
-        { num: "05", title: "تحذير شديد – السلوك السام (Toxic Behavior)", rule: "ممنوع الإساءة أو العنصرية أو المضايقة أو التحريض بأي شكل." },
-        { num: "06", title: "قوانين الحياة الجديدة (NLR – New Life Rule)", rule: "بعد الإغماء أو العلاج الكامل لا تتذكر تفاصيل الاشتباك السابق ولا تعود لنفس المكان فوراً." },
-        { num: "07", title: "سادساً: قوانين سلوك اللاعب وآداب التعامل", rule: "التعامل باحترام مع اللاعبين والإدارة والالتزام بالقنوات المخصصة للدعم." },
-        { num: "08", title: "بند مستقل 1: القتل العشوائي (RDM – Random Deathmatch)", rule: "ممنوع القتل أو إطلاق النار بدون تمهيد رول بلاي وسبب واضح." },
-        { num: "09", title: "بند مستقل 2: الدهس المتعمد (VDM – Vehicle Deathmatch)", rule: "ممنوع استخدام المركبات كسلاح أو صدم اللاعبين دون مبرر رول بلاي." },
-        { num: "10", title: "بند مستقل 3: الباور جيمنج (Power Gaming)", rule: "ممنوع إجبار الآخرين على سيناريوهات مستحيلة أو استغلال ميكانيكيات غير واقعية." },
-        { num: "11", title: "بند مستقل 4: الميتا جيمنج (Meta Gaming)", rule: "ممنوع استخدام معلومات من بثوث أو ديسكورد أو شات خارجي داخل اللعبة." },
-        { num: "12", title: "بند مستقل 5: الخروج أثناء القتال (Combat Logging)", rule: "ممنوع الخروج من اللعبة أثناء مطاردة أو اشتباك أو استجواب." },
-        { num: "13", title: "بند مستقل 6: تقدير الحياة (NVL – No Value of Life)", rule: "الحفاظ على حياة الشخصية وعدم التهور تحت التهديد المباشر." },
-        { num: "14", title: "بند مستقل 7: الاستغلال والمخالفات التقنية", rule: "ممنوع استغلال الثغرات أو الأخطاء البرمجية ويجب الإبلاغ عنها فوراً." },
-        { num: "15", title: "بند مستقل 8: الخوف الواقعي (Fear RP)", rule: "إظهار رد فعل واقعي يتناسب مع مستوى الخطر والتهديد." },
-        { num: "16", title: "بند مستقل 9: كسر الرول بلاي (Fail RP)", rule: "تجنب أي تصرف غير منطقي أو يفسد جودة السيناريو." },
-        { num: "17", title: "بند مستقل 10: قوانين الخطف والرهائن", rule: "الالتزام بضوابط الخطف والتفاوض وعدم إيذاء الرهينة بلا مبرر." },
-        { num: "18", title: "بند مستقل 11: التذاكر والتعويضات", rule: "تقديم الأدلة المطلوبة في التذاكر وعدم طلب تعويض غير موثق." },
-        { num: "19", title: "بند مستقل 12: جودة الصوت والمايك والتأثيرات الصوتية", rule: "وضوح الصوت وتجنب الضوضاء أو الأصوات المزعجة داخل الروم الصوتي." }
+        { num: "01", countLabel: "11 بند", rule: "أولاً: شروط الدخول إلى المدينة والهوية — الالتزام بالحد الأدنى للعمر المعتمد وتسمية الشخصية باللغة الإنجليزية دون ألقاب أو رموز." },
+        { num: "02", countLabel: "8 بند", rule: "ثانياً: الأجهزة والحسابات — يُمنع مشاركة الحسابات أو استخدام أدوات خارجية." },
+        { num: "03", countLabel: "7 بند", rule: "ثالثاً: نظام الشخصيات — الالتزام بقصة كل شخصية وعدم خلط معلومات الشخصيات." },
+        { num: "04", countLabel: "22 بند", rule: "رابعاً: الرول بلاي والسلوك العام — الالتزام بالواقعية في المواقف والتصرفات." },
+        { num: "05", countLabel: "8 بند", rule: "تحذير شديد – السلوك السام (Toxic Behavior) — ممنوع الإساءة أو العنصرية أو المضايقة." },
+        { num: "06", countLabel: "8 بند", rule: "قوانين الحياة الجديدة (NLR – New Life Rule) — عدم تذكر تفاصيل الاشتباك السابق أو العودة فوراً." },
+        { num: "07", countLabel: "12 بند", rule: "سادساً: قوانين سلوك اللاعب وآداب التعامل — احترام اللاعبين والإدارة والالتزام بقنوات الدعم." },
+        { num: "08", countLabel: "8 بند", rule: "بند مستقل 1: القتل العشوائي (RDM – Random Deathmatch) — ممنوع القتل دون تمهيد رول بلاي." },
+        { num: "09", countLabel: "6 بند", rule: "بند مستقل 2: الدهس المتعمد (VDM – Vehicle Deathmatch) — ممنوع الصدم المتعمد بالمركبات." },
+        { num: "10", countLabel: "4 بند", rule: "بند مستقل 3: الباور جيمنج (Power Gaming) — ممنوع إجبار الآخرين على سيناريوهات مستحيلة." },
+        { num: "11", countLabel: "3 بند", rule: "بند مستقل 4: الميتا جيمنج (Meta Gaming) — ممنوع استخدام معلومات من خارج اللعبة." },
+        { num: "12", countLabel: "6 بند", rule: "بند مستقل 5: الخروج أثناء القتال (Combat Logging) — ممنوع الخروج أثناء مطاردة أو اشتباك." },
+        { num: "13", countLabel: "7 بند", rule: "بند مستقل 6: تقدير الحياة (NVL – No Value of Life) — الحفاظ على حياة الشخصية تحت التهديد." },
+        { num: "14", countLabel: "8 بند", rule: "بند مستقل 7: الاستغلال والمخالفات التقنية — ممنوع استغلال الثغرات ويجب الإبلاغ عنها." },
+        { num: "15", countLabel: "8 بند", rule: "بند مستقل 8: الخوف الواقعي (Fear RP) — إظهار رد فعل واقعي يتناسب مع مستوى الخطر." },
+        { num: "16", countLabel: "4 بند", rule: "بند مستقل 9: كسر الرول بلاي (Fail RP) — تجنب أي تصرف يفسد جودة السيناريو." },
+        { num: "17", countLabel: "23 بند", rule: "بند مستقل 10: قوانين الخطف والرهائن — الالتزام بضوابط الخطف والتفاوض." },
+        { num: "18", countLabel: "51 بند", rule: "بند مستقل 11: التذاكر والتعويضات — تقديم الأدلة المطلوبة وعدم طلب تعويض غير موثق." },
+        { num: "19", countLabel: "7 بند", rule: "بند مستقل 12: جودة الصوت والمايك والتأثيرات الصوتية — وضوح الصوت وتجنب الضوضاء." }
       ],
       police: [
-        { num: "01", title: "قانون صارم جداً: منع أدوار الفساد والتخفي", rule: "يُمنع الفساد أو التخفي إلا بموافقة إدارة عليا وسيناريو مكتوب." },
-        { num: "02", title: "الواجبات العامة والسلوك العسكري للضابط", rule: "الالتزام بالانضباط والاحترام في الميدان والمراكز." },
-        { num: "03", title: "قوانين وبروتوكولات التفتيش الأمني", rule: "التفتيش يتم وفق سبب قانوني وإجراء واضح." },
-        { num: "04", title: "قوانين وضوابط إطلاق النار", rule: "التدرج في القوة وعدم إطلاق النار إلا عند الخطر المبرر." },
-        { num: "05", title: "بروتوكول التعامل مع المجرمين وحقوق الموقوف", rule: "قراءة الحقوق وتوثيق التهم ومعاملة الموقوفين وفق النظام." },
-        { num: "06", title: "قوانين النطح بالرأس في حال كان المجرم مبللاً (عضلة Alt)", rule: "الالتزام بالضوابط المحددة للتفاعل وعدم استغلال الحالة." },
-        { num: "07", title: "قوانين وضوابط استخدام التيزر (الصاعق الكهربائي)", rule: "استخدامه للسيطرة عند اللزوم وتجنب إساءة الاستخدام." },
-        { num: "08", title: "قوانين التعامل مع الاشتباكات وإطلاق النار", rule: "تأمين المحيط والتنسيق بين الوحدات." },
-        { num: "09", title: "قوانين المطاردات الأمنية", rule: "الالتزام بعدد الوحدات المسموح وتجنب الصدم المتعمد." },
-        { num: "10", title: "قوانين واستخدام الراديو والاتصال العسكري", rule: "إبقاء الموجات منظمة ومختصرة للبلاغات الرسمية." },
-        { num: "11", title: "إدارة الحالات ومسؤولية الميدان", rule: "تحديد القائد الميداني وتوزيع المهام." },
-        { num: "12", title: "مهام واختصاصات مركز العمليات (Dispatch)", rule: "استقبال البلاغات وتوجيه الوحدات وتوثيق الحالة." },
-        { num: "13", title: "بروتوكولات الاستيقاف (المروري، الجنائي، الإجباري)", rule: "تطبيق إجراءات الاستيقاف المناسبة لكل حالة." },
-        { num: "14", title: "شروط وضوابط الهروب الآمن", rule: "الالتزام بقواعد المطاردة وإنهاء السيناريو بشكل منطقي." },
-        { num: "15", title: "سلّم أولويات الاستجابة للبلاغات (Priority Levels)", rule: "تقديم البلاغات الأعلى خطورة حسب التصنيف." },
-        { num: "16", title: "قائمة ملحقات ومعدات الشرطة الرسمية", rule: "الالتزام بالعتاد المخصص للرتبة والمهمة." },
-        { num: "17", title: "قوانين السرقات وتوزيع الأعداد بين الشرطة والمجرمين", rule: "الالتزام بالحدود العددية المعتمدة لكل عملية." },
-        { num: "18", title: "قوانين مقاومة رجال الأمن والاشتباك مع الشرطة", rule: "مراعاة تبعات المقاومة والالتزام بقواعد الاشتباك." }
+        { num: "01", countLabel: "1 قانون", rule: "قانون صارم جداً: منع أدوار الفساد والتخفي إلا بموافقة إدارة عليا وسيناريو مكتوب." },
+        { num: "02", countLabel: "1 قانون", rule: "الواجبات العامة والسلوك العسكري للضابط في الميدان والمراكز." },
+        { num: "03", countLabel: "1 قانون", rule: "قوانين وبروتوكولات التفتيش الأمني وفق سبب قانوني واضح." },
+        { num: "04", countLabel: "1 قانون", rule: "قوانين وضوابط إطلاق النار والتدرج في القوة." },
+        { num: "05", countLabel: "1 قانون", rule: "بروتوكول التعامل مع المجرمين وحقوق الموقوف." },
+        { num: "06", countLabel: "1 قانون", rule: "قوانين النطح بالرأس في حال كان المجرم مبللاً (عضلة Alt)." },
+        { num: "07", countLabel: "1 قانون", rule: "قوانين وضوابط استخدام التيزر (الصاعق الكهربائي)." },
+        { num: "08", countLabel: "1 قانون", rule: "قوانين التعامل مع الاشتباكات وإطلاق النار." },
+        { num: "09", countLabel: "1 قانون", rule: "قوانين المطاردات الأمنية وعدد الوحدات." },
+        { num: "10", countLabel: "1 قانون", rule: "قوانين واستخدام الراديو والاتصال العسكري." },
+        { num: "11", countLabel: "1 قانون", rule: "إدارة الحالات ومسؤولية الميدان." },
+        { num: "12", countLabel: "1 قانون", rule: "مهام واختصاصات مركز العمليات (Dispatch)." },
+        { num: "13", countLabel: "1 قانون", rule: "بروتوكولات الاستيقاف (المروري، الجنائي، الإجباري)." },
+        { num: "14", countLabel: "1 قانون", rule: "شروط وضوابط الهروب الآمن." },
+        { num: "15", countLabel: "1 قانون", rule: "سلّم أولويات الاستجابة للبلاغات (Priority Levels)." },
+        { num: "16", countLabel: "1 قانون", rule: "قائمة ملحقات ومعدات الشرطة الرسمية." },
+        { num: "17", countLabel: "1 قانون", rule: "قوانين السرقات وتوزيع الأعداد بين الشرطة والمجرمين." },
+        { num: "18", countLabel: "1 قانون", rule: "قوانين مقاومة رجال الأمن والاشتباك مع الشرطة." }
       ],
       ems: [
-        { num: "01", title: "I. العمليات الميدانية والمركبات", rule: "قيادة مركبات الإسعاف بمسؤولية والالتزام بمسارات الطوارئ." },
-        { num: "02", title: "II. بروتوكول التعامل مع المصابين", rule: "الفحص والإسعاف حسب الأولوية الطبية وتوثيق الحالة." },
-        { num: "03", title: "III. السلوك المهني واللوائح الإدارية", rule: "الحياد التام وعدم الانحياز لأي طرف أو عصابة." },
-        { num: "04", title: "IV. قوانين الراديو والبلاغات", rule: "تأكيد الاستلام والموقع بدقة وعدم تسريب مواقع المصابين." }
+        { num: "01", countLabel: "1 قانون", rule: "I. العمليات الميدانية والمركبات." },
+        { num: "02", countLabel: "1 قانون", rule: "II. بروتوكول التعامل مع المصابين." },
+        { num: "03", countLabel: "1 قانون", rule: "III. السلوك المهني واللوائح الإدارية." },
+        { num: "04", countLabel: "1 قانون", rule: "IV. قوانين الراديو والبلاغات." }
       ],
       gangs: [
-        { num: "01", title: "أولاً: الهيكل الإداري للعصابة", rule: "تحديد القيادة والمسؤوليات والالتزام بالتسلسل الداخلي." },
-        { num: "02", title: "ثانياً: نظام التعيين وإنشاء العصابات الجديدة", rule: "الاعتماد الإداري واستيفاء الشروط المطلوبة." },
-        { num: "03", title: "ثالثاً: قواعد العمليات الإجرامية ونظام الرهائن", rule: "الالتزام بالحدود والتمهيد وعدم إيذاء الرهائن بلا سبب." },
-        { num: "04", title: "رابعاً: الأراضي (Territories) ونظام الحروب", rule: "احترام حدود المناطق وقواعد إعلان الحرب." },
-        { num: "05", title: "خامساً: الاقتصاد، المالية، والتحالفات", rule: "تنظيم الموارد والتحالفات وفق اللوائح المعتمدة." },
-        { num: "06", title: "سادساً: العقوبات الداخلية ونظام العقوبات التدريجي", rule: "تطبيق الجزاءات حسب جسامة المخالفة." },
-        { num: "07", title: "سابعاً: قوانين التواصل وبنود الحماية من الاستغلال", rule: "منع تسريب المعلومات أو استغلال الأعضاء الجدد." },
-        { num: "08", title: "ثامناً: نظام الاشتباكات والفايتات الرسمية (Official War System)", rule: "الالتزام بآلية المواجهات المعتمدة." },
-        { num: "09", title: "تاسعاً: العدد الرسمي المعتمد، القوائم، وتوازن الأسلحة", rule: "عدم تجاوز العدد المسموح أو العتاد المقرر." },
-        { num: "10", title: "عاشراً: منطقة القتال، محظورات الاشتباك، وقانون الحياة الجديدة (NLR)", rule: "الالتزام بنطاق المواجهة وعدم العودة بعد الإقصاء." },
-        { num: "11", title: "حادي عشر: انتهاء الفايت، نظام التهدئة (Cooldown)، ومبدأ العدالة", rule: "احترام فترة التهدئة بعد انتهاء الاشتباك." },
-        { num: "12", title: "ثاني عشر: اللائحة الجديدة للتعامل مع الدروبات", rule: "الالتزام بقواعد التنافس على الدروبات دون مخالفة." }
+        { num: "01", countLabel: "1 قانون", rule: "أولاً: الهيكل الإداري للعصابة." },
+        { num: "02", countLabel: "1 قانون", rule: "ثانياً: نظام التعيين وإنشاء العصابات الجديدة." },
+        { num: "03", countLabel: "1 قانون", rule: "ثالثاً: قواعد العمليات الإجرامية ونظام الرهائن." },
+        { num: "04", countLabel: "1 قانون", rule: "رابعاً: الأراضي (Territories) ونظام الحروب." },
+        { num: "05", countLabel: "1 قانون", rule: "خامساً: الاقتصاد، المالية، والتحالفات." },
+        { num: "06", countLabel: "1 قانون", rule: "سادساً: العقوبات الداخلية ونظام العقوبات التدريجي." },
+        { num: "07", countLabel: "1 قانون", rule: "سابعاً: قوانين التواصل وبنود الحماية من الاستغلال." },
+        { num: "08", countLabel: "1 قانون", rule: "ثامناً: نظام الاشتباكات والفايتات الرسمية (Official War System)." },
+        { num: "09", countLabel: "1 قانون", rule: "تاسعاً: العدد الرسمي المعتمد، القوائم، وتوازن الأسلحة." },
+        { num: "10", countLabel: "1 قانون", rule: "عاشراً: منطقة القتال، محظورات الاشتباك، وقانون الحياة الجديدة (NLR)." },
+        { num: "11", countLabel: "1 قانون", rule: "حادي عشر: انتهاء الفايت، نظام التهدئة (Cooldown)، ومبدأ العدالة." },
+        { num: "12", countLabel: "1 قانون", rule: "ثاني عشر: اللائحة الجديدة للتعامل مع الدروبات." }
       ]
     };
 
@@ -378,20 +367,18 @@
 
     function render() {
       const q = searchEl.value.trim().toLowerCase();
-      const rows = RULES_DATA[activeCat].filter(r =>
-        !q || r.title.toLowerCase().includes(q) || r.rule.toLowerCase().includes(q)
-      );
-      document.getElementById("sectionsCount").textContent = `${rows.length} بند`;
-      document.getElementById("clausesCount").textContent = `${rows.length} قانون`;
+      const rows = RULES_DATA[activeCat].filter(r => !q || r.rule.toLowerCase().includes(q));
+      document.getElementById("sectionsCount").textContent = `${rows.length} أقسام رئيسية`;
+      document.getElementById("clausesCount").textContent = activeCat === "general" ? "211 بند قانوني" : `${rows.length} قانون`;
 
       listEl.innerHTML = rows.map((r, idx) => `
         <article class="acc ${idx === 0 && !q ? "open" : ""}">
           <button class="acc-head" type="button" onclick="this.parentElement.classList.toggle('open')">
             <div class="acc-title">
               <span class="num">${r.num}</span>
-              <h3>${r.title}</h3>
+              <h3>${r.rule.split(" — ")[0]}</h3>
             </div>
-            <div class="acc-meta"><span>1 قانون</span><span>▾</span></div>
+            <div class="acc-meta"><span>${r.countLabel}</span><span>▾</span></div>
           </button>
           <div class="acc-body">
             <p class="clause">${r.rule}</p>
