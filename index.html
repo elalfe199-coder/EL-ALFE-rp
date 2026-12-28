@@ -112,7 +112,6 @@
       color: #000; background: var(--accent); padding: 3px 9px; border-radius: 8px; margin-bottom: 8px;
     }
 
-    /* Rules sub-view */
     .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
     .tab-btn { border: 0; background: transparent; color: #d4d4d8; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: rgba(255,255,255,0.16); color: #fff; }
@@ -122,7 +121,6 @@
     .acc-body { display: none; padding: 0 18px 16px; color: #d4d4d8; font-size: 13.5px; line-height: 1.8; }
     .acc.open .acc-body { display: block; }
 
-    /* Apply sub-view */
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .full { grid-column: 1 / -1; }
     input, textarea, select { width: 100%; background: var(--card-soft); border: 1px solid var(--border); color: #fff; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px; }
@@ -185,7 +183,6 @@
   </section>
 
   <main class="container">
-    <!-- الرئيسية -->
     <div id="view-home">
       <section class="block">
         <div class="sec-head">
@@ -268,7 +265,6 @@
       </section>
     </div>
 
-    <!-- القوانين -->
     <div id="view-rules" class="hidden-view">
       <section class="block">
         <div class="sec-head">
@@ -285,7 +281,6 @@
       </section>
     </div>
 
-    <!-- الباقات (مستقلة تماماً) -->
     <div id="view-packages" class="hidden-view">
       <section class="block">
         <div class="sec-head">
@@ -301,7 +296,6 @@
       </section>
     </div>
 
-    <!-- التقديم -->
     <div id="view-apply" class="hidden-view">
       <section class="block">
         <div class="card">
@@ -318,8 +312,8 @@
               <div class="full"><textarea id="q4" required placeholder="4. خلفية الشخصية وموقف رول بلاي"></textarea></div>
               <div>
                 <select id="q5">
-                  <option value="لا">5. خبرات القانون: لا</option>
-                  <option value="نعم">5. خبرات القانون: نعم</option>
+                  <option value="لا">5. خبرات رول بلاي: لا</option>
+                  <option value="نعم">5. خبرات رول بلاي: نعم</option>
                 </select>
               </div>
               <div>
@@ -330,7 +324,7 @@
                   <option value="7-9">7. التفرغ اليومي: 7-9</option>
                 </select>
               </div>
-              <div class="full"><textarea id="q6" placeholder="6. تفاصيل الخبرات (إن وجدت)"></textarea></div>
+              <div class="full"><textarea id="q6" placeholder="6. تفاصيل خبرات رول بلاي (إن وجدت)"></textarea></div>
               <div class="full">
                 <select id="pkgChoice">
                   <option value="وايت ليست مجانية">وايت ليست مجانية</option>
@@ -496,7 +490,7 @@
         `2. ميلاد الشخصية: ${q2.value.trim()}`,
         `3. اسم الشخصية: ${q3.value.trim()}`,
         `4. الخلفية: ${q4.value.trim()}`,
-        `5. خبرات القانون: ${q5.value}`,
+        `5. خبرات رول بلاي: ${q5.value}`,
         `6. التفاصيل: ${q6.value.trim() || "لا يوجد"}`,
         `7. التفرغ: ${q7.value}`,
         `8. المايك: ${q8.value.trim()}`,
