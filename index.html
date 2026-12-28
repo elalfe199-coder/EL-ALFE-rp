@@ -124,10 +124,23 @@
         <button type="button" onclick="goSection('features')" class="hover:text-sky-400 transition-colors cursor-pointer">المميزات</button>
         <button type="button" onclick="goSection('packages')" class="hover:text-sky-400 transition-colors cursor-pointer">الباقات</button>
         <button type="button" onclick="showView('rules')" class="hover:text-sky-400 transition-colors cursor-pointer">القوانين (+16)</button>
-        <button type="button" onclick="openWhitelistModal()" class="hover:text-sky-400 transition-colors cursor-pointer">التقديم</button>
+        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center gap-1.5">
+          <i class="fa-brands fa-discord text-sky-400"></i>
+          <span>ديسكورد</span>
+        </a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <a
+          data-discord-link
+          href="https://discord.gg/YOUR_INVITE_CODE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-bold inline-flex items-center gap-1.5"
+        >
+          <i class="fa-brands fa-discord"></i>
+          <span class="hidden sm:inline">ديسكورد</span>
+        </a>
         <button
           type="button"
           onclick="toggleRulesView()"
@@ -187,6 +200,17 @@
             <i class="fa-solid fa-paper-plane"></i>
             <span>تقديم الوايت ليست</span>
           </button>
+
+          <a
+            data-discord-link
+            href="https://discord.gg/YOUR_INVITE_CODE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3.5 rounded-xl ela-panel hover:border-sky-400/60 text-white font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition-colors"
+          >
+            <i class="fa-brands fa-discord text-sky-400"></i>
+            <span>دخول ديسكورد</span>
+          </a>
 
           <button
             type="button"
@@ -248,6 +272,10 @@
           </div>
           <h3 class="text-lg font-black text-white">انضم إلى ديسكورد</h3>
           <p class="text-sm text-slate-400 mt-2 leading-relaxed">ادخل مجتمع الألفي الرسمي للاطلاع على القوانين ومتابعة إشعارات القبول.</p>
+          <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-400 hover:underline">
+            <span>فتح سيرفر ديسكورد</span>
+            <span>←</span>
+          </a>
         </div>
 
         <div class="ela-card rounded-2xl p-6 relative">
@@ -408,23 +436,11 @@
         <span class="text-xs text-slate-400">التفعيل = المقابلة الفورية • أولوية الدخول شهرية (3 فئات)</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">01 • الشخصية</span>
-              <span class="font-mono-num text-sm font-black text-sky-400">$20.00</span>
-            </div>
-            <h3 class="text-xl font-black text-white">الشخصية</h3>
-            <p class="text-sm text-slate-400 mt-2">تخصيص هوية شخصيتك وبداية منظمة داخل مدينة الألفي.</p>
-          </div>
-          <button type="button" onclick="openPackageModal('الشخصية', '$20.00', false)" class="mt-6 w-full ela-btn py-2.5 rounded-xl text-sm font-black cursor-pointer">تأكيد الباقة</button>
-        </div>
-
-        <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">02 • التفعيل (المقابلة الفورية)</span>
+              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">01 • التفعيل (المقابلة الفورية)</span>
               <span class="font-mono-num text-sm font-black text-sky-400">$15.00</span>
             </div>
             <h3 class="text-xl font-black text-white">التفعيل (المقابلة الفورية)</h3>
@@ -436,7 +452,7 @@
         <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">03 • أولوية الدخول (شهرية)</span>
+              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">02 • أولوية الدخول (شهرية)</span>
               <span class="font-mono-num text-sm font-black text-sky-400">$25.00</span>
             </div>
             <h3 class="text-xl font-black text-white">أولوية الدخول (3 فئات)</h3>
@@ -448,7 +464,7 @@
         <div class="ela-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">04 • إضافة شخصية</span>
+              <span class="px-2.5 py-1 rounded-lg ela-badge text-[11px] font-black">03 • إضافة شخصية</span>
               <span class="font-mono-num text-sm font-black text-sky-400">$50.00</span>
             </div>
             <h3 class="text-xl font-black text-white">إضافة شخصية</h3>
@@ -505,6 +521,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="font-black text-white">الألفي | ELA</div>
       <div class="flex items-center gap-4">
+        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-bold">ديسكورد السيرفر</a>
+        <span>•</span>
         <button type="button" onclick="showView('rules')" class="text-sky-400 hover:underline font-bold cursor-pointer">القوانين (+16)</button>
         <span>•</span>
         <button type="button" onclick="showView('home')" class="hover:text-white cursor-pointer">الصفحة الرئيسية</button>
@@ -585,11 +603,6 @@
             <span>أقر بأن عمري 16 سنة أو أكثر وأنني قرأت <button type="button" onclick="closeWhitelistModal();showView('rules');" class="text-sky-400 underline cursor-pointer">قوانين الألفي ELA</button> وأوافق عليها.</span>
           </label>
 
-          <details class="rounded-xl bg-black/80 border border-sky-500/25 p-3">
-            <summary class="text-xs font-bold text-sky-300 cursor-pointer">اختياري: Discord Webhook</summary>
-            <input id="webhookUrl" type="url" dir="ltr" placeholder="https://discord.com/api/webhooks/..." class="mt-2.5 w-full px-3 py-2 rounded-lg bg-slate-950 border border-sky-500/30 focus:border-sky-400 focus:outline-none text-xs text-slate-200 font-mono-num" />
-          </details>
-
           <div id="validationMsg" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold bg-sky-500/15 border border-sky-400/50 text-sky-200"></div>
 
           <button type="submit" class="w-full ela-btn py-3.5 rounded-xl font-black text-sm sm:text-base cursor-pointer">إنشاء ملخص الطلب</button>
@@ -601,11 +614,15 @@
           <i class="fa-solid fa-circle-check"></i>
           <span>ملخص طلب الألفي | ELA جاهز</span>
         </div>
-        <p id="webhookFeedback" class="text-xs sm:text-sm text-slate-300"></p>
+        <p class="text-xs sm:text-sm text-slate-300">انسخ الملخص وأرسله داخل تذكرة التقديم في سيرفر ديسكورد الرسمي.</p>
         <textarea id="summaryOutput" readonly rows="10" class="w-full p-4 rounded-2xl bg-black border border-sky-500/30 text-xs text-sky-100 font-mono-num focus:outline-none"></textarea>
         <div class="flex flex-wrap gap-3">
           <button type="button" onclick="copySummaryOutput()" class="flex-1 ela-btn py-3 rounded-xl font-black text-sm cursor-pointer">نسخ الملخص</button>
-          <button type="button" onclick="backToForm()" class="px-5 py-3 rounded-xl bg-sky-500/15 border border-sky-400/35 text-white text-sm font-bold cursor-pointer">تعديل</button>
+          <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-sm font-bold inline-flex items-center justify-center gap-2">
+            <i class="fa-brands fa-discord"></i>
+            <span>فتح ديسكورد</span>
+          </a>
+          <button type="button" onclick="backToForm()" class="px-5 py-3 rounded-xl bg-white/5 border border-sky-500/25 text-white text-sm font-bold cursor-pointer">تعديل</button>
         </div>
         <div id="copyStatus" class="hidden text-xs font-bold text-sky-400">تم نسخ الملخص إلى الحافظة.</div>
       </div>
@@ -635,14 +652,24 @@
         تم تسجيل معاينة الباقة لسيرفر <strong>الألفي | ELA</strong>. يمكنك إرفاق اسم الباقة داخل تذكرة التقديم في ديسكورد.
       </p>
       <div id="pkgConfirmedMsg" class="hidden rounded-xl px-4 py-2.5 text-xs font-bold bg-sky-500/20 border border-sky-400/50 text-sky-200"></div>
-      <div class="flex gap-3 pt-1">
+      <div class="flex flex-wrap gap-3 pt-1">
         <button type="button" onclick="confirmPackageSelection()" class="flex-1 ela-btn py-2.5 rounded-xl text-sm font-black cursor-pointer">تأكيد الطلب</button>
+        <a data-discord-link href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-sm font-bold inline-flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-discord"></i>
+          <span>ديسكورد</span>
+        </a>
         <button type="button" onclick="closePackageModal()" class="px-4 py-2.5 rounded-xl bg-white/5 border border-sky-500/25 text-slate-200 text-sm font-bold cursor-pointer">إغلاق</button>
       </div>
     </div>
   </div>
 
   <script>
+    // Discord invite link for ELA server
+    const DISCORD_INVITE_URL = 'https://discord.gg/YOUR_INVITE_CODE';
+    document.querySelectorAll('[data-discord-link]').forEach((link) => {
+      link.href = DISCORD_INVITE_URL;
+    });
+
     // View switcher (Home <-> Rules)
     function showView(view) {
       const homeEl = document.getElementById('view-home');
@@ -700,7 +727,7 @@
       document.getElementById('wlFormView').classList.remove('hidden');
     }
 
-    async function submitWhitelist(e) {
+    function submitWhitelist(e) {
       e.preventDefault();
       const errEl = document.getElementById('validationMsg');
       errEl.classList.add('hidden');
@@ -715,7 +742,6 @@
       const path = document.getElementById('rpPath').value;
       const backstory = document.getElementById('characterConcept').value.trim();
       const agreed = document.getElementById('agreeRules').checked;
-      const webhook = document.getElementById('webhookUrl').value.trim();
 
       if (realName.length < 2 || icName.length < 2 || discord.length < 2 || hex.length < 5 || backstory.length < 10) {
         errEl.textContent = 'يرجى تعبئة الاسم الحقيقي، اسم الشخصية في اللعبة، Discord ID، Steam Hex، وخلفية الشخصية.';
@@ -747,24 +773,6 @@
       ].join('\n');
 
       document.getElementById('summaryOutput').value = summary;
-      const feedback = document.getElementById('webhookFeedback');
-      feedback.textContent = 'انسخ الملخص وأرسله داخل تذكرة التقديم في ديسكورد.';
-
-      if (webhook) {
-        try {
-          const res = await fetch(webhook, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ content: '```text\n' + summary + '\n```' })
-          });
-          feedback.textContent = res.ok
-            ? 'تم إرسال الطلب عبر Discord Webhook بنجاح.'
-            : 'تعذر الإرسال عبر Webhook؛ انسخ الملخص يدوياً.';
-        } catch (err) {
-          feedback.textContent = 'تعذر الوصول إلى Webhook من المتصفح؛ يمكنك نسخ الملخص يدوياً.';
-        }
-      }
-
       document.getElementById('wlFormView').classList.add('hidden');
       document.getElementById('wlSummaryView').classList.remove('hidden');
     }
