@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
-  <title>الألفي | ELA RP — البوابة الرسمية</title>
+  <title>الألفي | ELA Store — متجر الخدمات الرقمية والسيرفرات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -29,7 +29,6 @@
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
-    .hidden-view { display: none !important; }
 
     header {
       position: fixed; top: 0; left: 0; width: 100%; z-index: 50;
@@ -42,102 +41,95 @@
     }
     .nav-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 4px;
-      border-radius: 999px; background: rgba(0, 0, 0, 0.72);
+      border-radius: 999px; background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(20px); border: 1px solid var(--border);
     }
-    .nav-btn {
-      border: 0; background: transparent; color: #d4d4d8;
-      padding: 7px 16px; border-radius: 999px; font-family: inherit;
-      font-size: 13px; font-weight: 600; cursor: pointer;
+    .nav-pill a {
+      padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #d4d4d8;
     }
-    .nav-btn.active {
-      background: rgba(255, 255, 255, 0.18); color: #fff; font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
+    .nav-pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
     .btn-gold {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px;
-      background: rgba(255, 187, 88, 0.14); border: 1px solid rgba(255, 187, 88, 0.45);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      background: rgba(255, 187, 88, 0.15); border: 1px solid rgba(255, 187, 88, 0.5);
       color: var(--accent); font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
       color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     .hero {
-      padding: 112px 0 56px;
+      padding: 112px 0 44px;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 187, 88, 0.2), transparent 45%),
-        radial-gradient(circle at 80% 10%, rgba(88, 101, 242, 0.14), transparent 45%),
-        linear-gradient(180deg, #0c1018 0%, var(--bg) 100%);
+        radial-gradient(circle at 20% 25%, rgba(255, 187, 88, 0.22), transparent 45%),
+        linear-gradient(180deg, #0d111a 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
     }
     .tag { font-size: 11px; font-family: monospace; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 900; }
-    .hero p { margin: 0; color: #cbd5e1; max-width: 680px; line-height: 1.8; }
-    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
-    .countdown { display: flex; gap: 8px; }
-    .cd-box {
-      background: var(--card); border: 1px solid rgba(255, 187, 88, 0.35);
-      border-radius: 12px; padding: 10px 12px; min-width: 70px; text-align: center;
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 720px; line-height: 1.8; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 18px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--card); color: #d4d4d8;
+      padding: 9px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .cd-box strong { display: block; color: var(--accent); font-size: 1.2rem; font-family: monospace; }
-    .cd-box span { font-size: 11px; color: var(--muted); }
+    .tab-btn.active { background: rgba(255, 187, 88, 0.16); color: var(--accent); border-color: rgba(255, 187, 88, 0.5); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
-    .stat-card strong { display: block; font-size: 1.35rem; color: var(--accent); font-weight: 900; }
-    .stat-card span { font-size: 12.5px; color: var(--muted); }
-
-    section.block { padding: 48px 0 0; }
-    .sec-head { margin-bottom: 18px; }
-    .sec-head h2 { margin: 4px 0; font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 900; }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 13.5px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .card.featured { border-color: rgba(255, 187, 88, 0.42); }
-    .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    .card.featured { border-color: rgba(255, 187, 88, 0.45); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55); }
+    .card h3 { margin: 6px 0; font-size: 17px; font-weight: 900; }
     .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .price { color: var(--accent); font-size: 17px; font-weight: 900; font-family: monospace; }
 
-    .step-num {
-      display: inline-block; font-family: monospace; font-weight: 900; font-size: 12px;
-      color: #000; background: var(--accent); padding: 3px 9px; border-radius: 8px; margin-bottom: 8px;
+    .payments-box {
+      margin-top: 34px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    }
+    .pay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .pay-chip {
+      background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; font-weight: 800; color: #f4f4f5; text-align: center;
     }
 
-    .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn { border: 0; background: transparent; color: #d4d4d8; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: rgba(255,255,255,0.16); color: #fff; }
-    .acc { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
-    .acc.open { background: var(--card); border-color: rgba(255, 187, 88, 0.35); }
-    .acc-head { width: 100%; background: transparent; border: 0; color: #fff; padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; font-weight: 800; text-align: right; }
-    .acc-body { display: none; padding: 0 18px 16px; color: #d4d4d8; font-size: 13.5px; line-height: 1.8; }
-    .acc.open .acc-body { display: block; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .order-box {
+      margin-top: 26px; background: var(--card); border: 1px solid rgba(255, 187, 88, 0.35);
+      border-radius: 20px; padding: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     .full { grid-column: 1 / -1; }
-    input, textarea, select { width: 100%; background: var(--card-soft); border: 1px solid var(--border); color: #fff; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px; }
-    textarea { min-height: 90px; }
-    .summary { margin-top: 12px; background: var(--card-soft); border: 1px solid rgba(255, 187, 88, 0.35); border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 13px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #d4d4d8; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; background: var(--card-soft); border: 1px solid var(--border);
+      color: #fff; border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 13.5px;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .summary {
+      margin-top: 14px; background: #05060a; border: 1px solid rgba(255, 187, 88, 0.35);
+      border-radius: 14px; padding: 16px; white-space: pre-wrap; font-size: 13px; color: #e5e7eb;
+    }
+    .note-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(255, 187, 88, 0.08); border: 1px dashed rgba(255, 187, 88, 0.4);
+      font-size: 12.5px; color: #fde68a; line-height: 1.7;
+    }
+    .toast { color: #4ade80; font-size: 13px; font-weight: 700; margin-top: 10px; min-height: 20px; }
 
     footer {
-      margin-top: 68px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 36px 36px 0 0; padding: 44px 24px 28px; color: #8e8e93;
+      margin-top: 64px; background: #000; border-top: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 36px 36px 0 0; padding: 36px 24px; text-align: center; color: #8e8e93; font-size: 13px;
     }
-    .foot-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; }
-    .foot-grid h4 { margin: 0 0 12px; color: #fff; font-size: 15px; }
-    .foot-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-    .foot-bottom { text-align: center; margin-top: 28px; font-size: 13px; color: #71717a; }
+    .foot-note { margin-top: 10px; font-size: 12px; color: #d4d4d8; }
+    .foot-note a { color: var(--accent); font-weight: 700; }
 
     @media (max-width: 900px) {
-      .stats-grid, .grid-2, .grid-3, .grid-4, .form-grid { grid-template-columns: 1fr; }
+      .grid-3, .pay-grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -145,363 +137,212 @@
   <header>
     <div class="header-inner">
       <nav class="nav-pill">
-        <button class="nav-btn active" type="button" data-view="home">الرئيسية</button>
-        <button class="nav-btn" type="button" data-view="rules">القوانين</button>
-        <button class="nav-btn" type="button" data-view="packages">الباقات</button>
-        <button class="nav-btn" type="button" data-view="apply">التقديم</button>
+        <a href="#store">الخدمات</a>
+        <a href="#payments">طرق الدفع</a>
+        <a href="#order">تجهيز الطلب</a>
       </nav>
-      <a class="btn-gold" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">الدخول لديسكورد</a>
+      <a class="btn-gold" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">تذكرة الديسكورد</a>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <div class="hero-top">
-        <div>
-          <span class="tag">ELA RP • FIVEM SERVER</span>
-          <h1>الألفي | ELA RP</h1>
-          <p>محاكاة واقعية متكاملة تمنحك الحرية لبناء قصة شخصيتك في بيئة منظمة، مع مجتمع نشط، اقتصاد متوازن، وقطاعات واضحة.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
-            <button class="btn-gold" type="button" onclick="switchView('apply')">التقديم على الوايت ليست</button>
-            <a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">المجتمع الرسمي</a>
-          </div>
-        </div>
-        <div class="countdown" aria-label="العد التنازلي للإطلاق">
-          <div class="cd-box"><strong id="cd-d">00</strong><span>يوم</span></div>
-          <div class="cd-box"><strong id="cd-h">00</strong><span>ساعة</span></div>
-          <div class="cd-box"><strong id="cd-m">00</strong><span>دقيقة</span></div>
-          <div class="cd-box"><strong id="cd-s">00</strong><span>ثانية</span></div>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card"><strong>قريباً</strong><span>داخل المدينة</span></div>
-        <div class="stat-card"><strong>ELA RP</strong><span>مجتمع الألفي</span></div>
-        <div class="stat-card"><strong>24/7</strong><span>دعم فوري</span></div>
-      </div>
+      <span class="tag">ELA STORE • EGP (ج.م)</span>
+      <h1>الألفي | ELA Store — متجر الخدمات والسيرفرات</h1>
+      <p>سيرفرات FiveM كاملة، تشكيلات جاهزة، أنظمة وموبايل، بوتات، مواقع، وميديا بالعملة المصرية (ج.م) مع دعم كامل لجميع وسائل الدفع الإلكتروني.</p>
     </div>
   </section>
 
   <main class="container">
-    <div id="view-home">
-      <section class="block">
-        <div class="sec-head">
-          <span class="tag">TWO WORLDS • ONE STORY</span>
-          <h2>عالمان، وقصة واحدة.</h2>
-          <p>اختر التجربة التي تناسب أسلوب لعبك في الألفي.</p>
-        </div>
-        <div class="grid-2">
-          <article class="card featured">
-            <div>
-              <h3>الألفي رول بلاي (ELA RP)</h3>
-              <p>حياة واقعية جادة مع قطاعات حية، اقتصاد مدروس، ونظام توظيف متقدم.</p>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-gold" type="button" onclick="switchView('rules')">استعراض القوانين</button>
-              <a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">ديسكورد</a>
-            </div>
-          </article>
-          <article class="card">
-            <div>
-              <h3>ساحات المواجهة (ELA Arena)</h3>
-              <p>مواجهات وتدريبات تكتيكية سريعة للتنسيق الجماعي والمهارة الفردية.</p>
-            </div>
-            <div><button class="btn-ghost" type="button" onclick="switchView('apply')">التقديم الآن</button></div>
-          </article>
-        </div>
-      </section>
+    <section id="store">
+      <div class="tabs" id="catTabs">
+        <button class="tab-btn active" data-cat="all">الكل</button>
+        <button class="tab-btn" data-cat="bundles">سيرفرات وتشكيلات</button>
+        <button class="tab-btn" data-cat="systems">أنظمة وموبايل</button>
+        <button class="tab-btn" data-cat="web-bots">مواقع وبوتات</button>
+        <button class="tab-btn" data-cat="media">ميديا وإعلانات</button>
+        <button class="tab-btn" data-cat="custom">غير ذلك / استفسار</button>
+      </div>
+      <div class="grid-3" id="productsGrid"></div>
+    </section>
 
-      <section class="block">
-        <div class="sec-head">
-          <span class="tag">WHY ELA</span>
-          <h2>ستشعر بالفرق منذ اللحظة الأولى</h2>
-        </div>
-        <div class="grid-3">
-          <article class="card"><h3>أنظمة مترابطة</h3><p>تزامن فوري لكافة القطاعات والأنشطة.</p></article>
-          <article class="card"><h3>اقتصاد متوازن</h3><p>دورة مالية عادلة بلا تضخم عشوائي.</p></article>
-          <article class="card"><h3>قطاعات منظمة</h3><p>رتب وهياكل واضحة وموثقة.</p></article>
-          <article class="card"><h3>محتوى مستمر</h3><p>فعاليات وسيناريوهات متجددة.</p></article>
-          <article class="card"><h3>متابعة وحماية</h3><p>دعم فني ورقابة لعدالة اللعب.</p></article>
-          <article class="card"><h3>تطوير دائم</h3><p>تحديثات دورية بناءً على ملاحظات المجتمع.</p></article>
-        </div>
-      </section>
+    <section class="payments-box" id="payments">
+      <span class="tag">PAYMENT METHODS • EGP</span>
+      <h2 style="margin:6px 0 4px;">طرق الدفع الإلكتروني المدعومة</h2>
+      <p style="margin:0; font-size:13px; color:#a3a3a3;">اختر الوسيلة المناسبة لك في الملخص، وخُذ سكرين شوت للطلب، ثم افتح تذكرة باسمك على الديسكورد.</p>
+      <div class="pay-grid">
+        <div class="pay-chip">InstaPay (إنستا باي)</div>
+        <div class="pay-chip">Visa / Mastercard</div>
+        <div class="pay-chip">ميزة (Meeza)</div>
+        <div class="pay-chip">فوري (Fawry)</div>
+        <div class="pay-chip">أمان (Aman)</div>
+        <div class="pay-chip">فودافون كاش</div>
+        <div class="pay-chip">أورنج كاش / اتصالات كاش</div>
+        <div class="pay-chip">WE Pay / PayPal</div>
+      </div>
+    </section>
 
-      <section class="block">
-        <div class="sec-head">
-          <span class="tag">PATHS</span>
-          <h2>اختر عالمك، وابدأ قصتك.</h2>
-          <p>أربعة مسارات كبرى تصنع أسطورة مدينة الألفي.</p>
-        </div>
-        <div class="grid-4">
-          <article class="card"><div><h3>عصابات الألفي</h3><p>تنظيمات وتنافس تكتيكي وسيناريوهات حرة.</p></div><button class="btn-ghost" type="button" onclick="switchView('apply')">ابدأ هذا المسار</button></article>
-          <article class="card"><div><h3>شرطة الألفي</h3><p>حماية القانون، مطاردات، ومداهمات منظمة.</p></div><button class="btn-ghost" type="button" onclick="switchView('apply')">ابدأ هذا المسار</button></article>
-          <article class="card"><div><h3>مواطنو الألفي</h3><p>أنشطة وشركات واستثمار مستمر.</p></div><button class="btn-ghost" type="button" onclick="switchView('apply')">ابدأ هذا المسار</button></article>
-          <article class="card"><div><h3>إسعاف الألفي</h3><p>طواقم طبية واستجابة سريعة في الميدان.</p></div><button class="btn-ghost" type="button" onclick="switchView('apply')">ابدأ هذا المسار</button></article>
-        </div>
-      </section>
+    <section class="order-box" id="order">
+      <span class="tag">ORDER SCREENSHOT & TICKET</span>
+      <h2 style="margin:6px 0 4px;">تجهيز الطلب أو الاستفسار</h2>
+      <p style="margin:0; font-size:13px; color:#a3a3a3;">ولّد ملخص الطلب، خُذ سكرين ليه، وافتح تذكرة باسمك في الديسكورد.</p>
 
-      <section class="block">
-        <div class="sec-head">
-          <span class="tag">HOW TO JOIN</span>
-          <h2>أربع خطوات تفصلك عن دخول الألفي.</h2>
-        </div>
-        <div class="grid-4">
-          <article class="card"><div><span class="step-num">01</span><h3>انضم إلى ديسكورد</h3><p>تعرّف على المجتمع والقوانين والإعلانات.</p></div><a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">دخول المجتمع ↗</a></article>
-          <article class="card"><div><span class="step-num">02</span><h3>قدّم طلبك</h3><p>املأ استمارة الوايت ليست وخلفية الشخصية.</p></div><button class="btn-ghost" type="button" onclick="switchView('apply')">تقديم الوايت ليست</button></article>
-          <article class="card"><div><span class="step-num">03</span><h3>اجتز المقابلة</h3><p>مقابلة صوتية سريعة للتأكد من الجاهزية.</p></div><a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">غرفة المقابلات ↗</a></article>
-          <article class="card"><div><span class="step-num">04</span><h3>ابدأ قصتك</h3><p>ادخل المدينة واختر مسارك داخل الألفي.</p></div><button class="btn-gold" type="button" onclick="switchView('rules')">القوانين</button></article>
-        </div>
-      </section>
-
-      <section class="block">
-        <div class="card">
+      <form id="orderForm">
+        <div class="form-grid">
           <div>
-            <span class="tag">LIVE STREAMS</span>
-            <h3 style="margin-top:4px;">البثوث المباشرة الآن</h3>
-            <p>لا يوجد أي بث مباشر حالياً — تابع مجتمع الألفي على الديسكورد للإشعارات.</p>
+            <label for="buyerName">الاسم / يوزر الديسكورد (سيُستخدم في اسم التذكرة)</label>
+            <input id="buyerName" required placeholder="مثال: Kevin1744" />
           </div>
-          <div><a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">عرض المزيد</a></div>
-        </div>
-      </section>
-    </div>
-
-    <div id="view-rules" class="hidden-view">
-      <section class="block">
-        <div class="sec-head">
-          <span class="tag">OFFICIAL RULES</span>
-          <h2>قوانين سيرفر الألفي الرسمية</h2>
-        </div>
-        <div class="tabs">
-          <button class="tab-btn active" data-cat="general">القوانين العامة</button>
-          <button class="tab-btn" data-cat="police">الشرطة</button>
-          <button class="tab-btn" data-cat="ems">الإسعاف</button>
-          <button class="tab-btn" data-cat="gangs">العصابات</button>
-        </div>
-        <div id="rulesList"></div>
-      </section>
-    </div>
-
-    <div id="view-packages" class="hidden-view">
-      <section class="block">
-        <div class="sec-head">
-          <span class="tag">PACKAGES</span>
-          <h2>الباقات الرسمية</h2>
-          <p>الوايت ليست مجانية بالكامل، والباقات دعم اختياري فقط.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card"><div><h3>وايت ليست مجانية</h3><p>تفعيل أساسي مجاني بعد مراجعة الطلب.</p></div><button class="btn-ghost" type="button" onclick="goApply('وايت ليست مجانية')">اختيار</button></article>
-          <article class="card featured"><div><h3>باقة المدينة</h3><p>أولوية مراجعة أسرع ودعم إعداد الشخصية.</p></div><button class="btn-gold" type="button" onclick="goApply('باقة المدينة')">اختيار</button></article>
-          <article class="card"><div><h3>باقة النخبة</h3><p>أولوية قصوى وشارة دعم داخل الديسكورد.</p></div><button class="btn-ghost" type="button" onclick="goApply('باقة النخبة')">اختيار</button></article>
-        </div>
-      </section>
-    </div>
-
-    <div id="view-apply" class="hidden-view">
-      <section class="block">
-        <div class="card">
           <div>
-            <span class="tag">WHITELIST APPLICATION</span>
-            <h2>نموذج التقديم — الألفي</h2>
+            <label for="productSelect">الخدمة أو الباقة</label>
+            <select id="productSelect"></select>
           </div>
-          <form id="applyForm">
-            <div class="form-grid">
-              <div><input id="q1" required placeholder="1. الاسم الحقيقي" /></div>
-              <div><input id="q2" required placeholder="2. تاريخ ميلاد الشخصية" /></div>
-              <div><input id="q3" required placeholder="3. اسم الشخصية" /></div>
-              <div><input id="q8" required placeholder="8. نوع المايك ووضوحه من 10" /></div>
-              <div class="full"><textarea id="q4" required placeholder="4. خلفية الشخصية وموقف رول بلاي"></textarea></div>
-              <div>
-                <select id="q5">
-                  <option value="لا">5. خبرات رول بلاي: لا</option>
-                  <option value="نعم">5. خبرات رول بلاي: نعم</option>
-                </select>
-              </div>
-              <div>
-                <select id="q7">
-                  <option value="1-3">7. التفرغ اليومي: 1-3</option>
-                  <option value="3-5">7. التفرغ اليومي: 3-5</option>
-                  <option value="5-7">7. التفرغ اليومي: 5-7</option>
-                  <option value="7-9">7. التفرغ اليومي: 7-9</option>
-                </select>
-              </div>
-              <div class="full"><textarea id="q6" placeholder="6. تفاصيل خبرات رول بلاي (إن وجدت)"></textarea></div>
-              <div class="full">
-                <select id="pkgChoice">
-                  <option value="وايت ليست مجانية">وايت ليست مجانية</option>
-                  <option value="باقة المدينة">باقة المدينة</option>
-                  <option value="باقة النخبة">باقة النخبة</option>
-                </select>
-              </div>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-              <button class="btn-gold" type="submit">إرسال وتوليد الملخص</button>
-              <button class="btn-ghost" type="button" id="copyBtn">نسخ الملخص</button>
-              <a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة ديسكورد</a>
-            </div>
-            <div class="summary" id="summaryBox">سيظهر ملخص الطلب هنا بعد التوليد.</div>
-          </form>
+          <div>
+            <label for="paymentSelect">وسيلة الدفع (ج.م)</label>
+            <select id="paymentSelect">
+              <option value="InstaPay (إنستا باي)">InstaPay (إنستا باي)</option>
+              <option value="Visa / Mastercard">Visa / Mastercard</option>
+              <option value="ميزة (Meeza)">ميزة (Meeza)</option>
+              <option value="فوري (Fawry)">فوري (Fawry)</option>
+              <option value="أمان (Aman)">أمان (Aman)</option>
+              <option value="فودافون كاش">فودافون كاش</option>
+              <option value="أورنج كاش">أورنج كاش</option>
+              <option value="اتصالات كاش">اتصالات كاش</option>
+              <option value="WE Pay">WE Pay</option>
+              <option value="PayPal">PayPal</option>
+              <option value="غير ذلك (استفسار عن وسيلة أخرى)">غير ذلك (استفسار عن وسيلة أخرى)</option>
+            </select>
+          </div>
+          <div>
+            <label for="budgetInput">ملاحظة سعر / أغنية / تفاصيل إضافية (اختياري)</label>
+            <input id="budgetInput" placeholder="مثال: تحديد فئة الموبايل أو أغنية اللودنج" />
+          </div>
+          <div class="full">
+            <label for="notesInput">تفاصيل الطلب أو السؤال (لو اخترت غير ذلك اكتب طلبك هنا)</label>
+            <textarea id="notesInput" required placeholder="اكتب المواصفات المطلوبة أو استفسارك..."></textarea>
+          </div>
         </div>
-      </section>
-    </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn-gold" type="submit">توليد ملخص الطلب</button>
+          <button class="btn-ghost" type="button" id="copyBtn">نسخ الملخص</button>
+          <a class="btn-ghost" href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">فتح تذكرة ديسكورد</a>
+        </div>
+        <div class="toast" id="toast"></div>
+        <div class="summary" id="summaryBox">سيظهر ملخص الطلب هنا بعد التوليد لالتقاط سكرين شوت وإرساله في التذكرة.</div>
+        <div class="note-box">
+          هذا ستور فقط، التقديم في الديسكورد — قناة التقديم: <strong>#التقديم-والطلبات</strong> •
+          <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer" style="color:#FFBB58; font-weight:800;">discord.gg/mZdebhzCD</a>
+        </div>
+      </form>
+    </section>
   </main>
 
   <footer>
-    <div class="foot-grid">
-      <div>
-        <h4>روابط الموقع</h4>
-        <ul>
-          <li><a href="#top" onclick="switchView('home')">الرئيسية</a></li>
-          <li><a href="#top" onclick="switchView('rules')">القوانين واللوائح</a></li>
-          <li><a href="#top" onclick="switchView('packages')">الباقات</a></li>
-          <li><a href="#top" onclick="switchView('apply')">تقديم الوايت ليست</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>الدعم والمجتمع</h4>
-        <ul>
-          <li><a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">سيرفر الديسكورد</a></li>
-          <li><a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">تذاكر الدعم الفني</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color:#F59E0B;">ELA RP — الألفي</h4>
-        <p style="margin:0; font-size:13px; line-height:1.7;">مجتمع عربي لتجربة لعب واقعية ومواجهات منظمة في عالم FiveM.</p>
-      </div>
+    جميع الحقوق محفوظة © 2026 <strong style="color:#d4d4d8;">ELA Store — الألفي</strong>
+    <div class="foot-note">
+      هذا ستور فقط، التقديم في الديسكورد • قناة التقديم: <strong>#التقديم-والطلبات</strong> •
+      <a href="https://discord.gg/mZdebhzCD" target="_blank" rel="noopener noreferrer">https://discord.gg/mZdebhzCD</a>
     </div>
-    <div class="foot-bottom">جميع الحقوق محفوظة © 2026 <strong style="color:#d4d4d8;">ELA RP — الألفي</strong></div>
   </footer>
 
   <script>
     const DISCORD_URL = "https://discord.gg/mZdebhzCD";
-    const LAUNCH_TS = new Date("2026-12-31T00:00:00").getTime();
+    const TICKET_CHANNEL = "#التقديم-والطلبات";
 
-    const RULES = {
-      general: [
-        ["01", "أولاً: شروط الدخول إلى المدينة والهوية", "الالتزام بشروط الدخول وكتابة اسم الشخصية بالإنجليزية دون رموز أو ألقاب."],
-        ["02", "ثانياً: الأجهزة والحسابات", "يُمنع مشاركة الحسابات أو استخدام أدوات خارجية."],
-        ["03", "ثالثاً: نظام الشخصيات", "عدم خلط معلومات أو ممتلكات الشخصيات المتعددة."],
-        ["04", "رابعاً: الرول بلاي والسلوك العام", "الالتزام بالواقعية وعدم كسر السيناريو."],
-        ["05", "السلوك السام (Toxic Behavior)", "ممنوع الإساءة أو العنصرية أو المضايقة."],
-        ["06", "قوانين الحياة الجديدة (NLR)", "عدم تذكر تفاصيل الاشتباك السابق أو العودة فوراً."],
-        ["07", "سلوك اللاعب وآداب التعامل", "احترام اللاعبين والإدارة والالتزام بقنوات الدعم."],
-        ["08", "القتل العشوائي (RDM)", "ممنوع القتل بدون تمهيد رول بلاي وسبب واضح."],
-        ["09", "الدهس المتعمد (VDM)", "ممنوع استخدام المركبات كسلاح دون مبرر."],
-        ["10", "الباور جيمنج (Power Gaming)", "ممنوع إجبار الآخرين على سيناريوهات مستحيلة."],
-        ["11", "الميتا جيمنج (Meta Gaming)", "ممنوع استخدام معلومات من خارج اللعبة."],
-        ["12", "الخروج أثناء القتال (Combat Logging)", "ممنوع الخروج أثناء مطاردة أو اشتباك."],
-        ["13", "تقدير الحياة (NVL)", "الحفاظ على حياة الشخصية تحت التهديد."],
-        ["14", "المخالفات التقنية", "ممنوع استغلال الثغرات ويجب الإبلاغ عنها."],
-        ["15", "الخوف الواقعي (Fear RP)", "إظهار رد فعل واقعي يتناسب مع الخطر."],
-        ["16", "كسر الرول بلاي (Fail RP)", "تجنب أي تصرف يفسد جودة السيناريو."],
-        ["17", "الخطف والرهائن", "الالتزام بضوابط الخطف والتفاوض."],
-        ["18", "التذاكر والتعويضات", "تقديم الأدلة المطلوبة في التذاكر."],
-        ["19", "جودة الصوت والمايك", "وضوح الصوت وتجنب الضوضاء."]
-      ],
-      police: [
-        ["01", "منع الفساد والتخفي", "يُمنع إلا بموافقة إدارة عليا وسيناريو مكتوب."],
-        ["02", "الواجبات والسلوك العسكري", "الالتزام بالانضباط في الميدان والمراكز."],
-        ["03", "التفتيش الأمني", "يتم وفق سبب قانوني وإجراء واضح."],
-        ["04", "إطلاق النار", "التدرج في القوة وعدم الإطلاق إلا عند الخطر المبرر."],
-        ["05", "حقوق الموقوف", "قراءة الحقوق وتوثيق التهم وفق النظام."],
-        ["06", "قوانين النطح بالرأس", "الالتزام بالضوابط المحددة للتفاعل."],
-        ["07", "استخدام التيزر", "للسيطرة عند اللزوم وتجنب إساءة الاستخدام."],
-        ["08", "التعامل مع الاشتباكات", "تأمين المحيط والتنسيق بين الوحدات."],
-        ["09", "المطاردات الأمنية", "الالتزام بعدد الوحدات المسموح."],
-        ["10", "الراديو العسكري", "إبقاء الموجات منظمة ومختصرة."],
-        ["11", "إدارة الحالات", "تحديد القائد الميداني وتوزيع المهام."],
-        ["12", "مركز العمليات (Dispatch)", "استقبال البلاغات وتوجيه الوحدات."],
-        ["13", "بروتوكولات الاستيقاف", "تطبيق الإجراء المناسب لكل حالة."],
-        ["14", "الهروب الآمن", "الالتزام بقواعد المطاردة وإنهاء السيناريو."],
-        ["15", "أولويات الاستجابة", "تقديم البلاغات الأعلى خطورة."],
-        ["16", "معدات الشرطة", "الالتزام بالعتاد المخصص للرتبة."],
-        ["17", "السرقات وتوزيع الأعداد", "الالتزام بالحدود العددية المعتمدة."],
-        ["18", "مقاومة رجال الأمن", "مراعاة تبعات المقاومة وقواعد الاشتباك."]
-      ],
-      ems: [
-        ["01", "I. العمليات الميدانية", "قيادة مركبات الإسعاف بمسؤولية."],
-        ["02", "II. التعامل مع المصابين", "الإسعاف حسب الأولوية الطبية."],
-        ["03", "III. السلوك المهني", "الحياد التام وعدم الانحياز."],
-        ["04", "IV. الراديو والبلاغات", "تأكيد الاستلام وعدم تسريب المواقع."]
-      ],
-      gangs: [
-        ["01", "الهيكل الإداري", "تحديد القيادة والالتزام بالتسلسل."],
-        ["02", "إنشاء العصابات", "الاعتماد الإداري واستيفاء الشروط."],
-        ["03", "العمليات والرهائن", "الالتزام بالحدود والتمهيد."],
-        ["04", "الأراضي والحروب", "احترام حدود المناطق وقواعد الحرب."],
-        ["05", "الاقتصاد والتحالفات", "تنظيم الموارد وفق اللوائح."],
-        ["06", "العقوبات الداخلية", "تطبيق الجزاءات حسب المخالفة."],
-        ["07", "التواصل والحماية", "منع تسريب المعلومات."],
-        ["08", "الفايتات الرسمية", "الالتزام بآلية المواجهات."],
-        ["09", "العدد وتوازن الأسلحة", "عدم تجاوز العدد المسموح."],
-        ["10", "منطقة القتال وNLR", "عدم العودة بعد الإقصاء."],
-        ["11", "التهدئة والعدالة", "احترام فترة التهدئة."],
-        ["12", "التعامل مع الدروبات", "الالتزام بقواعد التنافس."]
-      ]
-    };
+    const PRODUCTS = [
+      { id: "full-server", cat: "bundles", featured: true, name: "سيرفر كامل بكل الأنظمة", price: "2000 ج.م", desc: "سيرفر متكامل بكل الأنظمة (ما عدا طاولة السلاح وتتبع رصاص الشرطة)." },
+      { id: "pack-full", cat: "bundles", featured: true, name: "تشكيلة كاملة (مستشفى + بوليس + موبايل + راديو + هاوس + 8 حارات)", price: "1650 ج.م", desc: "باقة شاملة تضم المستشفى، البوليس، الموبايل، الراديو، نظام المنازل، و8 حارات." },
+      { id: "pack-lite", cat: "bundles", featured: false, name: "تشكيلة بدون هاوس سيستم و8 حارات", price: "850 ج.م", desc: "نفس التشكيلة الأساسية بعد استبعاد نظام المنازل والحارات الثمانية." },
 
-    function switchView(view) {
-      ["home", "rules", "packages", "apply"].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle("hidden-view", v !== view);
-      });
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+      { id: "weapon-trace", cat: "systems", featured: false, name: "طاولة السلاح + تتبع رصاص الشرطة", price: "400 ج.م", desc: "تجهيز طاولة السلاح مع نظام تتبع رصاص الشرطة." },
+      { id: "single-system", cat: "systems", featured: false, name: "حارة / مستشفى / نظام منفرد", price: "200 ج.م", desc: "إضافة حارة واحدة أو مستشفى أو نظام مستقل من القائمة." },
+      { id: "car-nfu", cat: "systems", featured: false, name: "عربية (NFU / 1)", price: "170 ج.م", desc: "إضافة وتجهيز عربية واحدة داخل السيرفر." },
+      { id: "scenario-custom", cat: "systems", featured: false, name: "سيناريو مخصص (ثلج أو غيره)", price: "250 ج.م", desc: "برمجة وتجهيز سيناريو واحد مثل سيناريو الثلج أو ما يشابهه." },
+      { id: "iphone", cat: "systems", featured: false, name: "موبايل آيفون", price: "250 ج.م", desc: "موبايل بواجهة وتجربة آيفون." },
+      { id: "phone-range", cat: "systems", featured: false, name: "موبايل (حسب الفئة)", price: "100 – 1800 ج.م", desc: "خيارات موبايل متعددة تبدأ من 100 ج.م وتصل إلى 1800 ج.م حسب الإمكانيات." },
+      { id: "loading-screen", cat: "systems", featured: false, name: "لودنج سكرين بأغنية من اختيارك", price: "يبدأ من 150 ج.م", desc: "شاشة تحميل مخصصة مع إضافة الأغنية التي تختارها." },
 
-    function goApply(pkg) {
-      document.getElementById("pkgChoice").value = pkg;
-      switchView("apply");
-    }
+      { id: "web-shop", cat: "web-bots", featured: false, name: "موقع شوب", price: "300 ج.م", desc: "موقع متجر جاهز لعرض الخدمات والمنتجات." },
+      { id: "apply-site", cat: "web-bots", featured: false, name: "موقع تقديم", price: "يبدأ من 150 ج.م", desc: "صفحة تقديم مخصصة تبدأ من 150 ج.م." },
+      { id: "bot", cat: "web-bots", featured: false, name: "بوت", price: "300 ج.م", desc: "بوت مخصص حسب الاحتياج." },
+      { id: "ticket-system", cat: "web-bots", featured: false, name: "نظام تكت تقديم كامل", price: "200 ج.م", desc: "إعداد وتجهيز نظام تذاكر متكامل للتقديم." },
+      { id: "discord-link", cat: "web-bots", featured: false, name: "سيرفر ديسكورد مربوط بحسابك", price: "500 ج.م", desc: "تجهيز سيرفر ديسكورد وربطه بحسابك الخاص." },
 
-    let cat = "general";
-    function renderRules() {
-      document.getElementById("rulesList").innerHTML = RULES[cat].map(([num, title, body], i) => `
-        <article class="acc ${i === 0 ? "open" : ""}">
-          <button class="acc-head" type="button" onclick="this.parentElement.classList.toggle('open')">
-            <span><span style="color:var(--accent); font-family:monospace; margin-left:8px;">${num}</span>${title}</span>
-            <span style="color:var(--muted); font-size:12px;">1 قانون ▾</span>
-          </button>
-          <div class="acc-body">${body}</div>
+      { id: "teaser", cat: "media", featured: false, name: "فيديو تشويقي", price: "100 ج.م", desc: "مونتاج فيديو تشويقي للسيرفر أو المشروع." },
+      { id: "tiktok-ad", cat: "media", featured: false, name: "إعلان على تيك توك", price: "50 ج.م", desc: "تصميم وتجهيز إعلان قصير لمنصة تيك توك." },
+      { id: "systems-video", cat: "media", featured: false, name: "فيديو استعراض أنظمة السيرفر", price: "50 ج.م", desc: "فيديو يعرض الأنظمة الموجودة داخل السيرفر." },
+
+      { id: "other-custom", cat: "custom", featured: false, name: "غير ذلك — طلب مخصص / استفسار", price: "حسب الاستفسار", desc: "لو عايز خدمة مختلفة أو عندك سؤال معين قبل الطلب." }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+    const select = document.getElementById("productSelect");
+    let activeCat = "all";
+
+    select.innerHTML = PRODUCTS.map(p => `<option value="${p.name} — ${p.price}">${p.name} (${p.price})</option>`).join("");
+
+    function renderProducts() {
+      const items = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+      grid.innerHTML = items.map(p => `
+        <article class="card ${p.featured ? "featured" : ""}">
+          <div>
+            <span class="tag">${p.cat.toUpperCase()}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div>
+            <div class="price">${p.price}</div>
+            <button class="btn-ghost" style="margin-top:8px; width:100%;" type="button" onclick="pickProduct('${(p.name + " — " + p.price).replace(/'/g, "\\'")}')">اختيار للطلب</button>
+          </div>
         </article>
       `).join("");
     }
-    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      cat = b.dataset.cat;
-      renderRules();
-    }));
-    renderRules();
 
-    function tick() {
-      const diff = Math.max(0, LAUNCH_TS - Date.now());
-      document.getElementById("cd-d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("cd-h").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("cd-m").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("cd-s").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    function pickProduct(label) {
+      select.value = label;
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("toast").textContent = `تم تحديد: ${label}`;
     }
-    tick(); setInterval(tick, 1000);
 
-    document.getElementById("applyForm").addEventListener("submit", e => {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    const summaryBox = document.getElementById("summaryBox");
+    const toast = document.getElementById("toast");
+
+    document.getElementById("orderForm").addEventListener("submit", e => {
       e.preventDefault();
-      document.getElementById("summaryBox").textContent = [
-        "📋 طلب تقديم — الألفي | ELA",
-        `1. الاسم: ${q1.value.trim()}`,
-        `2. ميلاد الشخصية: ${q2.value.trim()}`,
-        `3. اسم الشخصية: ${q3.value.trim()}`,
-        `4. الخلفية: ${q4.value.trim()}`,
-        `5. خبرات رول بلاي: ${q5.value}`,
-        `6. التفاصيل: ${q6.value.trim() || "لا يوجد"}`,
-        `7. التفرغ: ${q7.value}`,
-        `8. المايك: ${q8.value.trim()}`,
-        `• الاختيار: ${pkgChoice.value}`,
-        `• الديسكورد: ${DISCORD_URL}`
+      const buyer = document.getElementById("buyerName").value.trim();
+      summaryBox.textContent = [
+        "🛒 طلب جديد — ELA Store (الألفي)",
+        `• اسم التذكرة المقترح: ticket-${buyer.toLowerCase().replace(/[^a-z0-9_-]/g, "") || "user"}`,
+        `• العميل / الديسكورد: ${buyer}`,
+        `• الخدمة / الباقة: ${select.value}`,
+        `• وسيلة الدفع: ${document.getElementById("paymentSelect").value}`,
+        `• ملاحظة إضافية: ${document.getElementById("budgetInput").value.trim() || "لا يوجد"}`,
+        `• التفاصيل / الاستفسار: ${document.getElementById("notesInput").value.trim()}`,
+        `• القناة: ${TICKET_CHANNEL} — ${DISCORD_URL}`
       ].join("\n");
+      toast.textContent = "تم توليد الملخص — خُذ سكرين شوت وافتح تذكرة باسمك في الديسكورد.";
     });
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(document.getElementById("summaryBox").textContent); } catch {}
+      try {
+        await navigator.clipboard.writeText(summaryBox.textContent);
+        toast.textContent = "تم نسخ الملخص.";
+      } catch {
+        toast.textContent = "انسخ النص يدويًا.";
+      }
     });
+
+    renderProducts();
   </script>
 </body>
 </html>
