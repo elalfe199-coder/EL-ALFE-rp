@@ -149,7 +149,7 @@
     <div class="container">
       <span class="tag">ELA STORE • EGP (ج.م)</span>
       <h1>الألفي | ELA Store — متجر الخدمات والسيرفرات</h1>
-      <p>سيرفرات FiveM كاملة، تشكيلات جاهزة، أنظمة وموبايل، بوتات، مواقع، وميديا بالعملة المصرية (ج.م) مع دعم كامل لجميع وسائل الدفع الإلكتروني.</p>
+      <p>سيرفرات FiveM كاملة، سكربتات، سيارات، HUD، مواقع، مابات، وسيرفرات ديسكورد بالعملة المصرية (ج.م) مع دعم كامل لجميع وسائل الدفع الإلكتروني.</p>
     </div>
   </section>
 
@@ -157,10 +157,10 @@
     <section id="store">
       <div class="tabs" id="catTabs">
         <button class="tab-btn active" data-cat="all">الكل</button>
-        <button class="tab-btn" data-cat="bundles">سيرفرات وتشكيلات</button>
-        <button class="tab-btn" data-cat="systems">أنظمة وموبايل</button>
-        <button class="tab-btn" data-cat="web-bots">مواقع وبوتات</button>
-        <button class="tab-btn" data-cat="media">ميديا وإعلانات</button>
+        <button class="tab-btn" data-cat="server">FiveM Server</button>
+        <button class="tab-btn" data-cat="scripts">Scripts & HUD</button>
+        <button class="tab-btn" data-cat="cars-maps">Cars & Buildings</button>
+        <button class="tab-btn" data-cat="web-dc">Web & Discord</button>
         <button class="tab-btn" data-cat="custom">غير ذلك / استفسار</button>
       </div>
       <div class="grid-3" id="productsGrid"></div>
@@ -214,8 +214,8 @@
             </select>
           </div>
           <div>
-            <label for="budgetInput">ملاحظة سعر / أغنية / تفاصيل إضافية (اختياري)</label>
-            <input id="budgetInput" placeholder="مثال: تحديد فئة الموبايل أو أغنية اللودنج" />
+            <label for="budgetInput">ملاحظة سعر / تفاصيل إضافية (اختياري)</label>
+            <input id="budgetInput" placeholder="مثال: نوع السكربت أو الماب" />
           </div>
           <div class="full">
             <label for="notesInput">تفاصيل الطلب أو السؤال (لو اخترت غير ذلك اكتب طلبك هنا)</label>
@@ -251,28 +251,13 @@
     const TICKET_CHANNEL = "#التقديم-والطلبات";
 
     const PRODUCTS = [
-      { id: "full-server", cat: "bundles", featured: true, name: "سيرفر كامل بكل الأنظمة", price: "2000 ج.م", desc: "سيرفر متكامل بكل الأنظمة (ما عدا طاولة السلاح وتتبع رصاص الشرطة)." },
-      { id: "pack-full", cat: "bundles", featured: true, name: "تشكيلة كاملة (مستشفى + بوليس + موبايل + راديو + هاوس + 8 حارات)", price: "1650 ج.م", desc: "باقة شاملة تضم المستشفى، البوليس، الموبايل، الراديو، نظام المنازل، و8 حارات." },
-      { id: "pack-lite", cat: "bundles", featured: false, name: "تشكيلة بدون هاوس سيستم و8 حارات", price: "850 ج.م", desc: "نفس التشكيلة الأساسية بعد استبعاد نظام المنازل والحارات الثمانية." },
-
-      { id: "weapon-trace", cat: "systems", featured: false, name: "طاولة السلاح + تتبع رصاص الشرطة", price: "400 ج.م", desc: "تجهيز طاولة السلاح مع نظام تتبع رصاص الشرطة." },
-      { id: "single-system", cat: "systems", featured: false, name: "حارة / مستشفى / نظام منفرد", price: "200 ج.م", desc: "إضافة حارة واحدة أو مستشفى أو نظام مستقل من القائمة." },
-      { id: "car-nfu", cat: "systems", featured: false, name: "عربية (NFU / 1)", price: "170 ج.م", desc: "إضافة وتجهيز عربية واحدة داخل السيرفر." },
-      { id: "scenario-custom", cat: "systems", featured: false, name: "سيناريو مخصص (ثلج أو غيره)", price: "250 ج.م", desc: "برمجة وتجهيز سيناريو واحد مثل سيناريو الثلج أو ما يشابهه." },
-      { id: "iphone", cat: "systems", featured: false, name: "موبايل آيفون", price: "250 ج.م", desc: "موبايل بواجهة وتجربة آيفون." },
-      { id: "phone-range", cat: "systems", featured: false, name: "موبايل (حسب الفئة)", price: "100 – 1800 ج.م", desc: "خيارات موبايل متعددة تبدأ من 100 ج.م وتصل إلى 1800 ج.م حسب الإمكانيات." },
-      { id: "loading-screen", cat: "systems", featured: false, name: "لودنج سكرين بأغنية من اختيارك", price: "يبدأ من 150 ج.م", desc: "شاشة تحميل مخصصة مع إضافة الأغنية التي تختارها." },
-
-      { id: "web-shop", cat: "web-bots", featured: false, name: "موقع شوب", price: "300 ج.م", desc: "موقع متجر جاهز لعرض الخدمات والمنتجات." },
-      { id: "apply-site", cat: "web-bots", featured: false, name: "موقع تقديم", price: "يبدأ من 150 ج.م", desc: "صفحة تقديم مخصصة تبدأ من 150 ج.م." },
-      { id: "bot", cat: "web-bots", featured: false, name: "بوت", price: "300 ج.م", desc: "بوت مخصص حسب الاحتياج." },
-      { id: "ticket-system", cat: "web-bots", featured: false, name: "نظام تكت تقديم كامل", price: "200 ج.م", desc: "إعداد وتجهيز نظام تذاكر متكامل للتقديم." },
-      { id: "discord-link", cat: "web-bots", featured: false, name: "سيرفر ديسكورد مربوط بحسابك", price: "500 ج.م", desc: "تجهيز سيرفر ديسكورد وربطه بحسابك الخاص." },
-
-      { id: "teaser", cat: "media", featured: false, name: "فيديو تشويقي", price: "100 ج.م", desc: "مونتاج فيديو تشويقي للسيرفر أو المشروع." },
-      { id: "tiktok-ad", cat: "media", featured: false, name: "إعلان على تيك توك", price: "50 ج.م", desc: "تصميم وتجهيز إعلان قصير لمنصة تيك توك." },
-      { id: "systems-video", cat: "media", featured: false, name: "فيديو استعراض أنظمة السيرفر", price: "50 ج.م", desc: "فيديو يعرض الأنظمة الموجودة داخل السيرفر." },
-
+      { id: "fivem-full-rp", cat: "server", featured: true, name: "FiveM Full RP Server", price: "2000 ج.م", desc: "سيرفر رول بلاي كامل جاهز بكل الأنظمة والتجهيزات الأساسية." },
+      { id: "script", cat: "scripts", featured: false, name: "Script", price: "200 – 300 ج.م", desc: "برمجة أو تركيب وتعديل سكربت حسب الطلب." },
+      { id: "hud", cat: "scripts", featured: false, name: "Hud", price: "150 – 250 ج.م", desc: "واجهة HUD مخصصة ومنسقة للأداء والوضوح." },
+      { id: "car", cat: "cars-maps", featured: false, name: "Car", price: "100 – 150 ج.م", desc: "إضافة وتجهيز سيارة واحدة داخل السيرفر." },
+      { id: "building", cat: "cars-maps", featured: false, name: "Building", price: "200 – 300 ج.م", desc: "تجهيز أو إضافة مبنى / ماب داخل المدينة." },
+      { id: "web", cat: "web-dc", featured: false, name: "Web", price: "300 – 400 ج.م", desc: "تصميم وتجهيز موقع متجر أو بوابة ويب." },
+      { id: "discord", cat: "web-dc", featured: false, name: "Discord", price: "150 – 300 ج.م", desc: "إعداد وتنظيم سيرفر ديسكورد بالرتب والرومات." },
       { id: "other-custom", cat: "custom", featured: false, name: "غير ذلك — طلب مخصص / استفسار", price: "حسب الاستفسار", desc: "لو عايز خدمة مختلفة أو عندك سؤال معين قبل الطلب." }
     ];
 
